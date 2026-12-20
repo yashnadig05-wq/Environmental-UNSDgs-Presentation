@@ -39,7 +39,6 @@ To bring the presentation on a USB stick, copy the whole folder (`index.html`, `
 
 ## Before presenting
 
-- **Group number:** in `index.html`, search for `[No.]` and replace it with your group number (it appears twice).
 - **Hardware check:** test on the classroom computer and projector beforehand.
 - **PowerPoint copy:** the brief asks for a PPT submitted as a soft copy; `BBA_GroupNumber_SDGTransformation_PPT.pptx` is in this folder.
 
