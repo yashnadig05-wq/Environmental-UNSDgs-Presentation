@@ -1,54 +1,55 @@
-# The Heat Within: presentation website
+# The Heat Within: a cinematic presentation
 
-An animated, interactive presentation for the BBA Semester I *Environmental Education and UN SDGs* group project: **urban heat exposure, land-cover change and climate vulnerability in Ahmedabad**.
+A film-style presentation website for the BBA Semester I *Environmental Education and UN SDGs* group project: **urban heat exposure, land-cover change and climate vulnerability in Ahmedabad**.
 
-It follows the college brief: 10 slides, one for each required point, plus a references appendix. It's built for an 8-minute talk with 2 minutes of questions.
+Every scene is a full-screen picture with big type and few words: a cold open, letterbox bars, film grain, slow zooms, a thermal "scan" over a real satellite image, and end credits. The detail lives in the speaker notes. It follows the college brief: 10 scenes, one for each required point, plus a references appendix, for an 8-minute talk with 2 minutes of questions.
 
-| # | Slide | What's interactive |
-|---|-------|--------------------|
-| 1 | Title & problem statement | Animated sunrise and thermometer; press → to reveal the problem statement |
-| 2 | Local context & evidence | 4 tabs: IMD climate chart, land-cover change, day vs night heat island, traffic-police WBGT |
-| 3 | Course concepts | "Same heat, different risk" persona switcher |
-| 4 | SDG mapping & targets | Click a goal to see its targets and links |
-| 5 | Environmental, social & economic links | Clickable Venn diagram and symptoms chart |
-| 6 | Systems map | Hover the boxes; press "Trace the pathway" |
-| 7 | Transformation blueprint | Filter the five actions by SDG |
-| 8 | Stakeholders & implementation | Animated 12-month timeline; click a stage |
-| 9 | Outcomes & indicators | Animated target rings |
-| 10 | Challenges, trade-offs & conclusion | Press → for the "Questions?" screen |
-| A | References | Sources and AI acknowledgement |
+| # | Scene | What happens on screen |
+|---|-------|------------------------|
+| 1 | Opening & problem statement | Cold open counts up to 48.0°C, the title rises over the Heat Action Plan sky, then the problem statement |
+| 2 | Local context & evidence | 42.2°C climate chart → real Sentinel-2 satellite image (+130% built-up) → thermal scan of the real Landsat 8 image → night → traffic-police heat days |
+| 3 | Course concepts | Photo triptych (sustainability, ecosystem services, vulnerability), then "Same heat. Different risk." |
+| 4 | SDG mapping & targets | SDG 11 and 3 lead, 13 and 8 support, then the trade-off |
+| 5 | Environmental, social & economic links | Glowing Venn diagram, then 63% lost wages and the symptoms bars |
+| 6 | Systems map | The pathway traces itself, one link per click |
+| 7 | Transformation blueprint | "Heat-Safe Ahmedabad" title card, then five photo cards |
+| 8 | Stakeholders & implementation | A playhead runs through the 12-month timeline; six stakeholders |
+| 9 | Outcomes & indicators | Six proposed targets |
+| 10 | Challenges, trade-offs & conclusion | Barriers, trade-offs, evidence, the closing line, then end credits with "Questions?" |
+| A | References | Sources, image credits and AI acknowledgement (press **A**) |
 
 ## How to present
 
 1. Open `index.html` in Chrome or Edge. Double-clicking it works: it runs **offline** with no internet needed.
-2. Press **F** for fullscreen.
-3. Move with **→ / Space / Page Down**. Presentation clickers work too.
+2. Press **F** for full screen.
+3. Move with **→ / Space / Page Down**, a click, or a presentation clicker. Scene 1 plays its cold open by itself.
 
 | Key | Action |
 |-----|--------|
-| → Space PgDn | Next step or slide |
+| → Space PgDn, click | Next step |
 | ← PgUp | Back |
-| 1–9, 0 | Jump to slide 1–10 |
-| F | Fullscreen |
+| 1–9, 0 | Jump to scene 1–10 |
+| A | Appendix (references) |
+| F | Full screen |
 | N | Speaker notes (only you should see them, so don't press it while the screen is shared) |
-| T | 8-minute timer: turns amber at 7:00 and red at 8:00; click it to reset |
+| T | Start or reset the timecode timer at the top right; it turns amber at 7:00 and red at 8:00. It starts by itself when you leave scene 1 |
 | ? | All shortcuts |
 
 To bring the presentation on a USB stick, copy the whole folder (`index.html`, `css/`, `js/`, `assets/`), not just `index.html`.
 
 ## Before presenting
 
-- **Group number:** in `index.html`, search for `[No.]` and replace it with your group number.
+- **Group number:** in `index.html`, search for `[No.]` and replace it with your group number (it appears twice).
 - **Hardware check:** test on the classroom computer and projector beforehand.
-- **PowerPoint copy:** the brief asks for a PPT submitted as a soft copy (`BBA_GroupNumber_SDGTransformation_PPT`), so keep a PPT or PDF version as well.
+- **PowerPoint copy:** the brief asks for a PPT submitted as a soft copy; `BBA_GroupNumber_SDGTransformation_PPT.pptx` is in this folder.
 
 ## Files
 
 ```
-index.html   all slide content and speaker notes
-css/         styles
-js/deck.js   navigation, timer, notes
-js/charts.js charts (every number is labelled with its source)
-js/interact.js  SDG map, Venn, systems map, timeline
-assets/      two map figures reproduced from the cited studies
+index.html          all scenes and speaker notes
+css/cinema.css      styles and film effects
+js/cinema.js        steps, animations, charts, timer, notes
+assets/img/         photos (AMC Heat Action Plan 2018), Sentinel-2 and Landsat 8 images
+assets/fonts/       Fraunces and Inter (SIL Open Font License)
+classic/            the earlier interactive version, with detailed charts
 ```

@@ -3,716 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Heat Within: Urban Heat in Ahmedabad</title>
-<meta name="description" content="Group presentation: urban heat exposure, land-cover change and climate vulnerability in Ahmedabad, through the lens of the UN SDGs.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='18' fill='%23f07a2e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css">
+<title>The Heat Within · Urban Heat in Ahmedabad</title>
+<meta name="description" content="A cinematic presentation on urban heat exposure, land-cover change and climate vulnerability in Ahmedabad, with a local SDG transformation blueprint.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/cinema.css">
 </head>
 <body>
-
-<div class="backdrop"></div>
-<canvas id="embers" aria-hidden="true"></canvas>
-<div class="progress"><i id="progress"></i></div>
-
-<!-- SVG icon sprites -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/></symbol>
-    <symbol id="i-tree" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22v-7m0 0c-4 0-7-2.5-7-6a7 7 0 0 1 14 0c0 3.5-3 6-7 6Zm0-3-3-3m3 1 3-3"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Zm-3 9 2 2 4-4"/></symbol>
-    <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></symbol>
-    <symbol id="i-worker" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 11a7 7 0 0 1 14 0H5Zm-1 0h16M12 4v3m-5 8a5 5 0 0 0 10 0M9 21v-2a3 3 0 0 1 6 0v2"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12-12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 16V9a3 3 0 0 1 3-3h1m8 2v7a3 3 0 0 1-3 3h-1"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Zm4 4h4"/></symbol>
-    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></symbol>
-    <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></symbol>
-    <symbol id="i-full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-    <symbol id="i-notes" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v16H6zM9 8h6m-6 4h6m-6 4h4"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14m0 3.5v.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></symbol>
-  </defs>
+  <filter id="shimmer" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.035" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="7"/>
+  </filter>
 </svg>
 
-<div class="viewport">
-<main class="stage" id="stage">
+<div id="viewport">
+<main id="stage" aria-live="polite">
 
-<!-- =====================================================
-     1 · TITLE + PROBLEM STATEMENT
-     ===================================================== -->
-<section class="slide title-slide" data-title="Title &amp; problem statement" data-steps="1">
-  <div class="title-sky"></div>
-  <div class="sun"></div>
-  <svg class="heat-waves" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M700 220 C760 190 820 250 880 220 S1000 190 1060 220 S1180 250 1240 220"/>
-    <path d="M760 150 C820 120 880 180 940 150 S1060 120 1120 150 S1240 180 1300 150"/>
-    <path d="M820 80 C880 50 940 110 1000 80 S1120 50 1180 80 S1300 110 1360 80"/>
-  </svg>
-  <svg class="skyline" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g class="layer-back" fill="#5a2612" opacity=".85">
-      <path d="M0 360V250h60v-40h40v60h50v-90h70v120h40v-70h60v-30h50v100h60V180h30v-30h40v30h30v120h60v-60h50v-80h80v140h40v-50h70v-110h30v-20h60v20h30v160h50v-70h60v-40h70v110h50v-150h80v150h60v-60h90v70h50v-90h60v130Z"/>
-    </g>
-    <g class="layer-front" fill="#24100a">
-      <path d="M0 360V300h90v-50h60v70h80v-40h40v-60h20v-20h20v20h20v60h60v50h90v-80h50v90h70v-130h40v-20h50v20h40v150h80v-60h60v-40h70v100h60v-70h50v-110h20v-30h40v30h20v180h60v-40h80v-80h60v90h50v-50h60v80h90v-40h60v80Z"/>
-      <!-- the Atal-style arched footbridge over the river -->
-      <path d="M1180 330q110-90 260 0" fill="none" stroke="#24100a" stroke-width="10"/>
-      <rect x="1170" y="326" width="290" height="10"/>
-    </g>
-    <rect x="0" y="346" width="1600" height="14" fill="#3a1a0e"/>
-  </svg>
-  <div class="title-shade"></div>
+<!-- ================= SCENE 1 · OPENING ================= -->
+<section class="scene" data-label="Opening" data-steps="3" data-wide="0,1" data-auto="0:6400">
+  <div class="bg kb" style="background-image:url(assets/img/sky.jpg)" data-in="1" role="img" aria-label="Fiery orange sky over Ahmedabad"></div>
+  <div class="shade shade-left" data-in="1"></div>
 
-  <!-- thermometer filling to the 2010–19 record -->
-  <svg class="thermo" viewBox="0 0 120 520" aria-hidden="true">
-    <defs>
-      <linearGradient id="merc" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#f07a2e"/><stop offset="1" stop-color="#e5484d"/>
-      </linearGradient>
-    </defs>
-    <rect x="40" y="10" width="40" height="440" rx="20" fill="rgba(255,240,225,.14)" stroke="rgba(255,230,200,.5)" stroke-width="2"/>
-    <circle cx="60" cy="470" r="38" fill="url(#merc)" stroke="rgba(255,230,200,.5)" stroke-width="2"/>
-    <rect id="mercury" class="grow-y" x="50" y="176" width="20" height="290" rx="10" fill="url(#merc)" style="--dd:.9s;animation-duration:2.4s"/>
-    <g fill="#ffe6c8" font-size="13" font-family="Segoe UI, system-ui, sans-serif" text-anchor="end">
-      <text x="34" y="404">20°</text><text x="34" y="324">30°</text><text x="34" y="244">40°</text><text x="34" y="164">50°</text>
-    </g>
-    <g stroke="rgba(255,230,200,.6)" stroke-width="2">
-      <line x1="40" y1="400" x2="52" y2="400"/><line x1="40" y1="320" x2="52" y2="320"/><line x1="40" y1="240" x2="52" y2="240"/><line x1="40" y1="160" x2="52" y2="160"/>
-    </g>
-  </svg>
-  <div class="thermo-label anim fade" style="--d:2200"><b><span data-count="48" data-decimals="1">48.0</span>°C</b>Highest May temperature in Ahmedabad, 20 May 2016 (IMD, 2010–19)</div>
-
-  <div class="title-copy">
-    <div class="kicker anim fade" style="--d:0">Environmental Education &amp; UN SDGs · End-Term Group Project 2026</div>
-    <h1 class="title-main" aria-label="The Heat Within">
-      <span class="the anim fade" style="--d:200">THE</span>
-      <span class="heat"><span>H</span><span>E</span><span>A</span><span>T</span></span>
-      <span class="within anim fade" style="--d:900">WITHIN</span>
-    </h1>
-    <p class="title-sub anim" style="--d:1200">Urban heat exposure, land-cover change and climate vulnerability in Ahmedabad, Gujarat
-      <small>A Local SDG Transformation Blueprint</small></p>
+  <div class="coldopen" data-in="0" data-out="1">
+    <p class="co-line kt" data-in="0" style="--d:300ms">Ahmedabad, Gujarat</p>
+    <p class="co-line r-fade" data-in="0" style="--d:1100ms">23.03° N &nbsp;·&nbsp; 72.58° E</p>
+    <p class="co-temp count r-fade" data-in="0" style="--d:1700ms" data-to="48.0" data-dec="1" data-suffix="°C" data-dur="2600">0.0°C</p>
+    <p class="co-sub r-fade" data-in="0" style="--d:4300ms">20 May 2016 · the hottest May day of the decade</p>
   </div>
 
-  <div class="members anim" style="--d:1500">
-    <div class="label">Presented by</div>
-    <ul>
-      <li>Yashraj N. Nadig</li>
-      <li>Soham Mahajan</li>
-      <li>Pratheek Agarwal</li>
-      <li>Ramesh Kumar</li>
-      <li>Izhan</li>
-      <li>Nainesh Nallapaneni</li>
-    </ul>
-    <div class="meta">BBA First Year · Semester I · Group <span class="edit-me">[No.]</span></div>
+  <div class="title-block">
+    <p class="kicker r-fade" data-in="1" style="--d:500ms">Environmental Education &amp; UN SDGs · End-term group project 2026</p>
+    <h1 class="display heatwave"><span class="line kt" data-in="1" style="--d:800ms">The Heat</span><em class="line kt" data-in="1" style="--d:1300ms">Within</em></h1>
+    <p class="lede r-rise" data-in="1" style="--d:2000ms">Urban heat, land-cover change and climate vulnerability in Ahmedabad: a local SDG transformation blueprint</p>
+    <div class="members r-fade" data-in="1" style="--d:2600ms">
+      <p class="kicker">Presented by</p>
+      <p class="names"><span>Yashraj N. Nadig</span><span>Soham Mahajan</span><span>Pratheek Agarwal</span><br><span>Ramesh Kumar</span><span>Izhan</span><span>Nainesh Nallapaneni</span></p>
+      <p class="grp">BBA First Year · Semester I · Group <span class="edit-me">[No.]</span></p>
+    </div>
   </div>
+  <div class="slate r-wipe" data-in="1" style="--d:2900ms"><b>48.0°C</b><span>Highest May temperature · IMD</span></div>
 
-  <!-- step 1: the problem statement -->
-  <div class="problem frag" data-step="1">
-    <div class="kicker"><span class="num">01</span> Problem statement</div>
-    <h3>Who is exposed, and who is protected?</h3>
-    <p>Ahmedabad's <strong>outdoor workers</strong> and residents of <strong>heat-vulnerable homes</strong> face unequal exposure to extreme heat, inside an urban land-cover system whose built-up area has <strong>more than doubled since 1990</strong>.</p>
-    <div class="hook">
-      <div class="big"><span data-count="1344" data-sep="1">1,344</span></div>
-      <p>additional deaths during the May 2010 heat wave in Ahmedabad, which led to India's first Heat Action Plan in 2013.<br><span class="muted">Source: AMC Heat Action Plan 2018 (citing Azhar &amp; Mavalankar, 2014)</span></p>
+  <div class="problem r-left" data-in="2" style="--d:200ms">
+    <p class="kicker">01 — Problem statement</p>
+    <h2 class="h1 kt" data-in="2" style="--d:400ms">Who is exposed, and <em>who is protected?</em></h2>
+    <p class="lede r-fade" data-in="2" style="--d:1200ms">Outdoor workers and people in heat-trapping homes face unequal exposure, in a city whose built-up area has more than doubled since 1990.</p>
+    <div class="stat r-rise" data-in="2" style="--d:1700ms">
+      <span class="giant count" data-in="2" data-to="1344" data-dec="0" data-sep="1" data-dur="1800" style="--d:1700ms">1,344</span>
+      <span class="cap">additional deaths in the May 2010 heat wave, which led to India's first Heat Action Plan</span>
     </div>
   </div>
 
   <aside class="notes">
-    <ul>
-      <li>Introduce the group and the topic: urban heat and climate vulnerability in Ahmedabad (brief theme 4).</li>
-      <li>Press → to reveal the problem statement. The issue is <b>unequal exposure and protection</b>, not just "Ahmedabad is hot".</li>
-      <li>Who is affected: outdoor workers (traffic police, construction, vendors, delivery, waste collectors) and people in poorly ventilated, heat-vulnerable homes.</li>
-      <li>Hook: the May 2010 heat wave (1,344 additional deaths) is why the city adopted India's first Heat Action Plan.</li>
-    </ul>
+    <p>Cold open plays by itself (or press → to skip): Ahmedabad, 48.0°C on 20 May 2016.</p>
+    <p>Title: introduce the group and the topic, urban heat and climate vulnerability in Ahmedabad (brief theme 4).</p>
+    <p>Problem statement: the issue is unequal exposure and protection, not just "Ahmedabad is hot". Who: outdoor workers (traffic police, construction, vendors, delivery, waste collectors) and people in poorly ventilated, heat-vulnerable homes. Hook: the May 2010 heat wave (1,344 additional deaths, AMC 2018) is why the city adopted India's first Heat Action Plan in 2013.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     2 · LOCAL CONTEXT & EVIDENCE (4 tabs)
-     ===================================================== -->
-<section class="slide" data-title="Local context &amp; evidence" data-steps="3" data-tabs="1">
-  <header class="s-head">
-    <div class="kicker anim fade"><span class="num">02</span> Local context &amp; evidence</div>
-    <h2 class="anim" style="--d:100">A hot, semi-arid city, but <em>heat is not felt equally</em></h2>
-  </header>
+<!-- ================= SCENE 2 · EVIDENCE ================= -->
+<section class="scene" data-label="Local context &amp; evidence" data-steps="5">
+  <div class="bg kb blur" style="background-image:url(assets/img/sky2.jpg); --o:.55" data-in="0" data-out="1"></div>
+  <div class="bg kb kb2" style="background-image:url(assets/img/satellite.jpg)" data-in="1" data-out="4" role="img" aria-label="Sentinel-2 satellite image of Ahmedabad, 6 May 2024, with the Sabarmati river running through the pale built-up city"></div>
+  <div class="scan" style="background-image:url(assets/img/thermal.jpg)" data-in="2" data-out="3" role="img" aria-label="Landsat 8 thermal image of the same area at 11:02 on 28 May 2019: the fields are hotter than the city"></div>
+  <div class="scanline" data-in="2" data-out="3"></div>
+  <div class="night" data-in="3" data-out="4"></div>
+  <div class="bg kb blur" style="background-image:url(assets/img/thermal.jpg); --o:.35" data-in="4"></div>
+  <div class="shade shade-left" data-in="0"></div>
 
-  <nav class="tabs anim" style="--d:250" role="tablist">
-    <button class="tab on" data-tab="0" role="tab"><span class="n">1</span>Climate</button>
-    <button class="tab" data-tab="1" role="tab"><span class="n">2</span>Urban growth</button>
-    <button class="tab" data-tab="2" role="tab"><span class="n">3</span>Day vs night</button>
-    <button class="tab" data-tab="3" role="tab"><span class="n">4</span>Outdoor workers</button>
-  </nav>
+  <div class="ev" data-in="0" data-out="1">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Climate · IMD 2010–2019</p>
+    <p class="giant heat count r-blur" data-in="0" style="--d:500ms" data-to="42.2" data-dec="1" data-suffix="°C" data-dur="1600">42.2°C</p>
+    <p class="say kt" data-in="0" style="--d:1100ms">The average May afternoon is <em>already a heat alert.</em></p>
+    <p class="cap r-fade" data-in="0" style="--d:1900ms">AMC's yellow alert starts at 41°C. Record: 48.0°C on 20 May 2016. Even May nights average 27.5°C.</p>
+  </div>
+  <svg class="climate-chart draw" data-in="0" data-out="1" style="--d:900ms" viewBox="0 0 800 520" aria-label="Line chart of monthly mean maximum and minimum temperature, Ahmedabad 2010–2019"></svg>
 
-  <div class="panels anim fade" style="--d:350">
-    <!-- tab 1: climate -->
-    <div class="panel climate on" data-panel="0">
-      <div>
-        <div class="chart-title">Monthly mean temperatures, Ahmedabad, 2010–2019</div>
-        <div class="chart-sub">IMD Meteorological Centre Ahmedabad · hover a month for the record high</div>
-        <div class="chart" data-chart="climate" style="width:900px;height:410px"></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="stats">
-          <div class="stat hot"><div class="v"><span data-count="39">39</span><small>°C</small></div><div class="l">mean summer maximum (2010–19)</div></div>
-          <div class="stat cool"><div class="v"><span data-count="24">24</span><small>°C</small></div><div class="l">mean summer minimum: nights stay warm</div></div>
-          <div class="stat hot"><div class="v"><span data-count="48" data-decimals="1">48.0</span><small>°C</small></div><div class="l">highest recorded, 20 May 2016</div></div>
-          <div class="stat"><div class="v"><span data-count="824">824</span><small>mm</small></div><div class="l">annual normal rainfall, mostly June–Sept</div></div>
-        </div>
-        <div class="alert-scale">
-          <div class="ttl">AMC heat-alert colours for forecast daily maximum (HAP 2018)</div>
-          <div class="bar">
-            <div class="w">No alert<span>≤ 41°C</span></div>
-            <div class="y">Yellow<span>41.1–43°C</span></div>
-            <div class="o">Orange<span>43.1–44.9°C</span></div>
-            <div class="r">Red<span>≥ 45°C</span></div>
-          </div>
-        </div>
-        <p class="takeaway">March to June is <strong>hot and extremely dry</strong>. The May mean maximum (42.2°C) already sits in the yellow-alert band.</p>
-      </div>
-    </div>
+  <div class="ev" data-in="1" data-out="2">
+    <p class="kicker r-fade" data-in="1" style="--d:600ms">Urban growth · 1990 → 2019</p>
+    <p class="giant gold count r-blur" data-in="1" style="--d:800ms" data-to="130" data-dec="0" data-prefix="+" data-suffix="%" data-dur="1800">+130%</p>
+    <p class="say kt" data-in="1" style="--d:1400ms">more built-up land: <em>132 → 305 km².</em></p>
+    <p class="cap r-fade" data-in="1" style="--d:2200ms">Bare and farmed land became city. Mapped vegetation also grew, so growth changes where heat builds up (Chaturvedi et al., 2022).</p>
+  </div>
+  <p class="tag r-fade" data-in="1" data-out="2" style="right:130px; bottom:96px; --d:1200ms">Real satellite image · Copernicus Sentinel-2 · 6 May 2024</p>
 
-    <!-- tab 2: urban growth -->
-    <div class="panel growth" data-panel="1">
-      <div>
-        <div class="chart-title">Mapped land cover, 1990 → 2019 (km², study area)</div>
-        <div class="chart-sub">Landsat classification · Chaturvedi et al. (2022), Table 4</div>
-        <div class="chart" data-chart="landcover" style="width:820px;height:400px"></div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 250px;gap:18px;align-content:start">
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <div class="stat hot"><div class="v">+<span data-count="130">130</span><small>%</small></div><div class="l">built-up area, 132.45 → 305.24 km² (1990–2019)</div></div>
-          <p class="takeaway">Bare and uncultivated land was converted to built-up land. <strong>Mapped vegetation also rose</strong>, so the honest claim is that urban growth <strong>changes where heat builds up</strong>, not that every green indicator fell.</p>
-        </div>
-        <button class="figure-thumb" data-zoom="assets/lulc-maps-chaturvedi-2022.jpg" data-caption="Ahmedabad LULC maps for 1990, 2000, 2010 and 2019; built-up land in red. Reproduced from Chaturvedi et al. (2022), Figure 2." style="height:340px;padding:0">
-          <img src="assets/lulc-maps-chaturvedi-2022.jpg" alt="Land-use maps of Ahmedabad 1990–2019">
-          <span class="cap">Built-up land (red), 1990 → 2019 · click to enlarge</span>
-        </button>
-      </div>
-    </div>
+  <div class="ev" data-in="2" data-out="3">
+    <p class="kicker r-fade" data-in="2" style="--d:300ms">Thermal scan · 11:02 a.m. · 28 May 2019</p>
+    <p class="say kt" data-in="2" style="--d:2600ms; font-size:74px; margin-top:24px">By day, the bare fields <em>burn hotter than the city.</em></p>
+    <p class="giant cool count r-blur" data-in="2" style="--d:3400ms; font-size:200px; margin-top:30px" data-to="-0.63" data-dec="2" data-suffix="°C" data-dur="1200">−0.63°C</p>
+    <p class="cap r-fade" data-in="2" style="--d:3800ms">Summer daytime heat-island intensity, city minus surroundings (MODIS 2003–2018).</p>
+    <div class="legend-heat r-fade" data-in="2" style="--d:3600ms">36°C <i></i> 45°C <span class="cap" style="margin:0">surface</span></div>
+  </div>
+  <p class="tag r-fade" data-in="2" data-out="3" style="right:130px; bottom:96px; --d:3000ms">Real thermal image · Landsat 8 band 10 · USGS</p>
 
-    <!-- tab 3: day vs night -->
-    <div class="panel daynight" data-panel="2">
-      <div>
-        <div class="chart-title">Surface urban heat-island intensity (city minus surroundings, °C)</div>
-        <div class="chart-sub">Mean over 2003–2018, MODIS land-surface temperature · Mohammad et al. (2019)</div>
-        <div class="chart" data-chart="suhi" style="width:760px;height:330px"></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <button class="figure-thumb" data-zoom="assets/lst-maps-mohammad-2019.jpg" data-caption="Spatial patterns of Ahmedabad land-surface temperature and Sen's slope, 2003–2018. Reproduced from Mohammad et al. (2019), Figure 3. This is LST, not air temperature or WBGT." style="height:240px;padding:0">
-          <img src="assets/lst-maps-mohammad-2019.jpg" alt="Land surface temperature maps of Ahmedabad by season and time of day">
-          <span class="cap">Satellite LST maps, day and night · click to enlarge</span>
-        </button>
-        <p class="takeaway">By <strong>day in summer</strong>, the dry, bare farmland around the city is hotter than the city itself. <strong>At night the city stays hotter</strong>, with little relief after sunset.</p>
-        <p class="note-line">Surface temperature (LST) ≠ air temperature ≠ WBGT. We keep these measures separate.</p>
-      </div>
-    </div>
-
-    <!-- tab 4: outdoor workers -->
-    <div class="panel workers" data-panel="3">
-      <div>
-        <div class="chart-title">Traffic police heat stress: daily average WBGT vs the 30°C reference</div>
-        <div class="chart-sub">16 workers, 4 junctions, June–July 2015 · Raval et al. (2018), Table 1</div>
-        <div class="chart" data-chart="wbgt" style="width:930px;height:380px"></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <div class="stat hot"><div class="v"><span data-count="18">18</span><small> of 20</small></div><div class="l">sampled days had average WBGT above the 30°C reference for light, continuous work (ACGIH)</div></div>
-        <div class="vs">
-          <div class="side"><div class="v" style="color:var(--heat)"><span data-count="35.7" data-decimals="1">35.7</span>°</div><div class="l">avg ambient on workers' personal loggers</div></div>
-          <div class="mid">vs</div>
-          <div class="side"><div class="v" style="color:var(--cool)"><span data-count="29.76" data-decimals="2">29.76</span>°</div><div class="l">avg at the airport weather station</div></div>
-        </div>
-        <p class="takeaway">A distant weather station <strong>may not represent a roadside worker's exposure</strong>. Heat risk is local.</p>
-      </div>
-    </div>
+  <div class="ev" data-in="3" data-out="4">
+    <p class="kicker r-fade" data-in="3" style="--d:600ms">After sunset</p>
+    <p class="say kt" data-in="3" style="--d:900ms; font-size:84px">At night, the city <em>keeps its heat.</em></p>
+    <p class="giant heat count r-blur" data-in="3" style="--d:1700ms; margin-top:34px" data-to="3.19" data-dec="2" data-prefix="+" data-suffix="°C" data-dur="1600">+3.19°C</p>
+    <p class="cap r-fade" data-in="3" style="--d:2300ms">Winter nights, city vs surroundings (+1.84°C on summer nights). MODIS 2003–2018, Mohammad et al. (2019). The glow is an illustration.</p>
   </div>
 
-  <footer class="src"><b>Sources:</b> Mohanty et al. (2022), <i>Climate of Ahmedabad</i>, IMD · AMC (2018) Heat Action Plan · Chaturvedi et al. (2022) · Mohammad et al. (2019) · Raval et al. (2018)</footer>
+  <div class="ev" data-in="4">
+    <p class="kicker r-fade" data-in="4" style="--d:500ms">On the street · traffic police · June–July 2015</p>
+    <p class="giant heat r-blur" data-in="4" style="--d:700ms">18<span style="color:var(--paper3)">/20</span></p>
+    <p class="say kt" data-in="4" style="--d:1200ms">days above the <em>safe-work heat limit.</em></p>
+    <p class="cap r-fade" data-in="4" style="--d:2000ms">Average WBGT above 30°C (ACGIH, light continuous work). Their own loggers read 35.7°C; the airport station said 29.8°C (Raval et al., 2018).</p>
+  </div>
+  <svg class="wbgt" data-in="4" style="--d:1400ms" viewBox="0 0 820 460" aria-label="Dot chart of daily average WBGT on 20 sampled days: 18 are above the 30°C line"></svg>
+
   <aside class="notes">
-    <ul>
-      <li>Press → to move through the four tabs (or click them).</li>
-      <li><b>Climate:</b> IMD's 10-year climatology. March–June is hot and extremely dry; May mean max 42.2°C; record 48°C (20 May 2016). These are climate normals, not this year's forecast.</li>
-      <li><b>Urban growth:</b> built-up land +130% (1990–2019). Be honest: mapped vegetation also rose, so the shift is in <i>where</i> heat builds up.</li>
-      <li><b>Day vs night:</b> in summer daytime the city's surface is slightly cooler than the bare rural land around it (−0.63°C), but at night it is hotter (+1.84°C summer, +3.19°C winter).</li>
-      <li><b>Workers:</b> WBGT was above 30°C on 18 of 20 days; workers' own loggers read ~6°C hotter than the airport.</li>
-    </ul>
+    <p>Climate: IMD's 10-year climatology. March–June is hot and extremely dry; May mean max 42.2°C is already in AMC's yellow-alert band (41.1–43°C). Record 48°C on 20 May 2016. These are climate normals, not a forecast.</p>
+    <p>Urban growth: this is a real Sentinel-2 satellite photo of Ahmedabad (6 May 2024). Built-up land grew 130% (132 → 305 km², 1990–2019). Be honest: mapped vegetation also rose, so the shift is in where heat builds up.</p>
+    <p>Thermal scan: a real Landsat 8 thermal image of the same area at 11:02 a.m. on 28 May 2019. In summer daytime the city surface is slightly cooler than the bare fields around it (−0.63°C). Surface temperature ≠ air temperature ≠ WBGT.</p>
+    <p>Night: the city stays hotter after sunset: +1.84°C on summer nights, +3.19°C on winter nights (MODIS, 2003–2018). The glow is illustrative.</p>
+    <p>Workers: WBGT was above 30°C on 18 of 20 sampled days; workers' own loggers read about 6°C hotter than the airport station. Heat risk is local.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     3 · COURSE CONCEPTS
-     ===================================================== -->
-<section class="slide" data-title="Course concepts">
-  <header class="s-head">
-    <div class="kicker anim fade"><span class="num">03</span> Relevant course concepts</div>
-    <h2 class="anim" style="--d:100">Three course concepts that <em>explain</em> the problem</h2>
-  </header>
-
-  <div class="concepts">
-    <article class="card concept anim" style="--d:300">
-      <div class="icon" style="background:rgba(246,176,66,.15);color:var(--heat-2)"><svg><use href="#i-leaf"/></svg></div>
-      <h3>Sustainability &amp; its three dimensions</h3>
-      <p class="theory">Environmental quality, social well-being and economic viability have to hold together.</p>
-      <div class="pillars">
-        <span style="background:rgba(70,180,111,.16);color:#8fdcaa">Environment</span>
-        <span style="background:rgba(76,155,232,.16);color:#9cc8f3">Society</span>
-        <span style="background:rgba(246,176,66,.16);color:#f8cd84">Economy</span>
-      </div>
-      <div class="lbl-applied">Applied to Ahmedabad</div>
-      <ul class="applied">
-        <li>Protect shade, vegetation and water.</li>
-        <li>Reach workers, older people, children and low-income households.</li>
-        <li>Don't shift costs onto tenants or cut workers' earnings.</li>
-      </ul>
-      <p class="note-line" style="margin-top:auto">A roof upgrade that vulnerable households can't access is not equitable sustainability.</p>
-    </article>
-
-    <article class="card concept anim" style="--d:500">
-      <div class="icon" style="background:rgba(70,180,111,.15);color:var(--green)"><svg><use href="#i-tree"/></svg></div>
-      <h3>Ecosystem services &amp; interdependence</h3>
-      <p class="theory">Nature provides services people depend on: here, cooling.</p>
-      <div class="lbl-applied">Applied to Ahmedabad</div>
-      <ul class="applied">
-        <li>Trees cool through <b>shade</b> and <b>evapotranspiration</b>, making public space bearable.</li>
-        <li>But they depend on water, soil and maintenance. Planting without a <b>water budget</b> creates a new burden in a semi-arid city.</li>
-        <li>Judge green cover by <b>location, canopy, continuity and access</b>, not a city-wide total.</li>
-      </ul>
-    </article>
-
-    <article class="card concept anim" style="--d:700">
-      <div class="icon" style="background:rgba(229,72,77,.15);color:var(--hot)"><svg><use href="#i-shield"/></svg></div>
-      <h3>Climate adaptation &amp; vulnerability</h3>
-      <p class="theory">Vulnerability = exposure + sensitivity − adaptive capacity. Adaptation reduces harm; mitigation reduces the cause.</p>
-      <div class="lbl-applied">Applied to Ahmedabad</div>
-      <ul class="applied">
-        <li>Our pilot is mainly <b>adaptation</b>: warnings, shade, cool roofs, health preparedness.</li>
-        <li>Passive cooling may also cut energy demand, a small <b>mitigation</b> co-benefit.</li>
-      </ul>
-      <div class="vuln" id="vuln">
-        <div class="lbl-applied" style="margin-bottom:8px">Same heat, different risk (illustrative)</div>
-        <div class="who">
-          <button data-p="0" class="on">Traffic police officer</button>
-          <button data-p="1">Infant in a tin-roof home</button>
-          <button data-p="2">Office worker with AC</button>
-        </div>
-        <div class="row"><span>Exposure</span><div class="meter"><i></i></div><em></em></div>
-        <div class="row"><span>Sensitivity</span><div class="meter"><i></i></div><em></em></div>
-        <div class="row"><span>Adaptive capacity</span><div class="meter"><i></i></div><em></em></div>
-        <p class="why"></p>
-      </div>
-    </article>
+<!-- ================= SCENE 3 · COURSE CONCEPTS ================= -->
+<section class="scene" data-label="Course concepts" data-steps="4">
+  <div class="panel" data-in="0" style="left:0; --d:200ms">
+    <div class="ph" style="background-image:url(assets/img/community.jpg)" role="img" aria-label="Women and children outside their homes in a low-income Ahmedabad neighbourhood"></div>
+    <div class="txt"><p class="num">i.</p><h3>Sustainability</h3><p>Environment, society and economy must hold together. Cooling the poor can't afford isn't sustainable.</p></div>
   </div>
-
-  <footer class="src">Course concepts applied to the local case. Persona levels on the right are illustrative, not measured.</footer>
+  <div class="panel" data-in="1" style="left:640px">
+    <div class="ph" style="background-image:url(assets/img/greenroof.jpg)" role="img" aria-label="Green roofs planted on top of a large building"></div>
+    <div class="txt"><p class="num">ii.</p><h3>Ecosystem services</h3><p>Trees and green roofs cool the city, but only with water, soil and care.</p></div>
+  </div>
+  <div class="panel" data-in="2" style="left:1280px">
+    <div class="ph" style="background-image:url(assets/img/doctor.jpg)" role="img" aria-label="A doctor examines a girl with a stethoscope"></div>
+    <div class="txt"><p class="num">iii.</p><h3>Adaptation &amp; vulnerability</h3><p>Exposure + sensitivity − adaptive capacity. Our pilot is adaptation.</p></div>
+  </div>
+  <div class="personas" data-in="3">
+    <p class="kicker">Illustrative, not measured</p>
+    <h2 class="h1 kt" data-in="3" style="--d:200ms; margin-top:18px">Same heat. <em>Different risk.</em></h2>
+    <div class="pgrid">
+      <div class="pcard"><h4>Traffic police officer</h4>
+        <div class="meter"><span>Exposure</span><i style="--v:92%; --d:600ms"></i></div>
+        <div class="meter"><span>Sensitivity</span><i style="--v:50%; --d:750ms"></i></div>
+        <div class="meter"><span>Adaptive capacity</span><i style="--v:28%; --c:var(--cool); --d:900ms"></i></div></div>
+      <div class="pcard"><h4>Infant in a tin-roof home</h4>
+        <div class="meter"><span>Exposure</span><i style="--v:80%; --d:800ms"></i></div>
+        <div class="meter"><span>Sensitivity</span><i style="--v:96%; --d:950ms"></i></div>
+        <div class="meter"><span>Adaptive capacity</span><i style="--v:12%; --c:var(--cool); --d:1100ms"></i></div></div>
+      <div class="pcard"><h4>Office worker with AC</h4>
+        <div class="meter"><span>Exposure</span><i style="--v:22%; --d:1000ms"></i></div>
+        <div class="meter"><span>Sensitivity</span><i style="--v:30%; --d:1150ms"></i></div>
+        <div class="meter"><span>Adaptive capacity</span><i style="--v:88%; --c:var(--cool); --d:1300ms"></i></div></div>
+    </div>
+  </div>
   <aside class="notes">
-    <ul>
-      <li>The brief needs at least three concepts <i>applied</i>, not just defined.</li>
-      <li><b>Sustainability:</b> heat action must work environmentally, socially and economically at once.</li>
-      <li><b>Ecosystem services:</b> trees cool, but in a semi-arid city they need water. That is a trade-off we come back to.</li>
-      <li><b>Vulnerability:</b> click the three people. Same city, same temperature, very different risk. This is why our blueprint targets specific groups.</li>
-      <li>Our pilot is mainly <b>adaptation</b>; passive cooling may also lower energy demand (a small mitigation co-benefit).</li>
-    </ul>
+    <p>The brief needs at least three concepts applied, not just defined. One click per concept.</p>
+    <p>i. Sustainability: heat action must work environmentally, socially and economically at once. A roof upgrade that vulnerable households can't access is not equitable sustainability; don't shift costs onto tenants or cut workers' earnings.</p>
+    <p>ii. Ecosystem services: trees cool through shade and evapotranspiration, but in a semi-arid city they need water, soil and maintenance. Judge green cover by location, canopy and access, not a city-wide total.</p>
+    <p>iii. Vulnerability = exposure + sensitivity − adaptive capacity. Our pilot is mainly adaptation (warnings, shade, cool roofs, health preparedness); passive cooling may also cut energy demand, a small mitigation co-benefit.</p>
+    <p>Same heat, different risk: three illustrative people. This is why the blueprint targets specific groups.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     4 · SDG MAPPING & TARGETS
-     ===================================================== -->
-<section class="slide" data-title="SDG mapping &amp; targets">
-  <header class="s-head">
-    <div class="kicker anim fade"><span class="num">04</span> SDG mapping &amp; relevant targets</div>
-    <h2 class="anim" style="--d:100">Two primary goals, two supporting: <em>one connected response</em></h2>
-  </header>
-
-  <div class="sdg-layout">
-    <div class="anim fade" style="--d:300">
-      <svg class="sdg-svg" id="sdgmap" viewBox="0 0 900 600" role="img" aria-label="SDG mapping diagram"></svg>
-    </div>
-    <div class="sdg-panel">
-      <div class="card sdg-detail anim right" style="--d:500" id="sdgDetail"></div>
-      <div class="tradeoff anim" style="--d:700">
-        <div class="ico">⚖️</div>
-        <div><b>Trade-off:</b> shifting outdoor work to cooler hours protects health (SDG 3, 8.8) but can create <b>transport, childcare, safety or wage</b> problems. Schedules must be co-designed with workers and employers.</div>
-      </div>
-    </div>
+<!-- ================= SCENE 4 · SDGs ================= -->
+<section class="scene" data-label="SDG mapping &amp; targets" data-steps="3">
+  <div class="bg kb" style="background-image:url(assets/img/satellite.jpg); --o:.3" data-in="0"></div>
+  <div class="shade shade-bottom" data-in="0"></div>
+  <div class="headline">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">SDG mapping &amp; relevant targets</p>
+    <h2 class="h1 kt" data-in="0" style="--d:500ms">Two goals lead. <em>Two support.</em></h2>
   </div>
-
-  <footer class="src"><b>Sources:</b> UN DESA, SDG Goals 3, 8, 11 &amp; 13 (sdgs.un.org). Team-developed mapping. Click any goal to see its targets and links.</footer>
+  <div class="sdgs">
+    <div class="sdg r-up" data-in="0" style="--d:900ms"><div class="sq" style="--c:#fd9d24"><span class="role">Primary</span><span class="n">11</span><span class="nm">Sustainable cities &amp; communities</span></div>
+      <ul><li><b>11.5</b>fewer people harmed by disasters</li><li><b>11.7</b>green, safe public space</li></ul></div>
+    <div class="sdg r-up" data-in="0" style="--d:1150ms"><div class="sq" style="--c:#4c9f38"><span class="role">Primary</span><span class="n">3</span><span class="nm">Good health &amp; well-being</span></div>
+      <ul><li><b>3.d</b>early warning &amp; health-risk management</li></ul></div>
+    <div class="sdg r-up" data-in="1" style="--d:100ms"><div class="sq" style="--c:#3f7e44"><span class="role">Supporting</span><span class="n">13</span><span class="nm">Climate action</span></div>
+      <ul><li><b>13.1</b>resilience to climate hazards</li><li><b>13.3</b>awareness &amp; early warning</li></ul></div>
+    <div class="sdg r-up" data-in="1" style="--d:350ms"><div class="sq" style="--c:#a21942"><span class="role">Supporting</span><span class="n">8</span><span class="nm">Decent work &amp; economic growth</span></div>
+      <ul><li><b>8.8</b>safe work, including informal work</li></ul></div>
+  </div>
+  <div class="catch r-rise" data-in="2" style="--d:200ms">
+    <p class="kicker">The trade-off</p>
+    <p class="say">Cooler work hours protect health <em>but can cost wages, childcare or safety.</em> Co-design them with workers.</p>
+  </div>
   <aside class="notes">
-    <ul>
-      <li>We chose a <b>focused</b> map: SDG 11 and SDG 3 are primary; SDG 13 and SDG 8 are supporting.</li>
-      <li>Click each goal: 11.5 (disaster impact) &amp; 11.7 (green public space); 3.d (early warning, health risk); 13.1 &amp; 13.3 (resilience, awareness); 8.8 (safe working environments).</li>
-      <li>Connections: alerts reduce immediate harm → shaded public space limits exposure → climate-risk planning improves readiness → safe-work protocols protect livelihoods.</li>
-      <li>Name the trade-off out loud: cooler-hour schedules can cost workers money or create safety issues.</li>
-    </ul>
+    <p>A focused map: SDG 11 and SDG 3 are primary; 11.5 (disaster impact) and 11.7 (green public space); 3.d (early warning, health risk).</p>
+    <p>Supporting: 13.1 and 13.3 (resilience, awareness); 8.8 (safe working environments). Connections: alerts reduce immediate harm, shaded public space limits exposure, climate-risk planning improves readiness, safe-work protocols protect livelihoods.</p>
+    <p>Name the trade-off out loud: shifting outdoor work to cooler hours protects health (3, 8.8) but can create transport, childcare, safety or wage problems.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     5 · ENV / SOCIAL / ECONOMIC INTERCONNECTIONS
-     ===================================================== -->
-<section class="slide" data-title="Interconnections">
-  <header class="s-head">
-    <div class="kicker anim fade"><span class="num">05</span> Environmental · social · economic interconnections</div>
-    <h2 class="anim" style="--d:100">One heat problem, <em>three dimensions</em> that can't be separated</h2>
-  </header>
-
-  <div class="ix-layout">
-    <div class="anim zoom" style="--d:300">
-      <svg class="venn" id="venn" viewBox="0 0 720 610" role="img" aria-label="Venn diagram of environmental, social and economic dimensions"></svg>
-    </div>
-    <div class="ix-right">
-      <div class="card ix-detail anim right" style="--d:500" id="ixDetail"></div>
-      <div class="card anim" style="--d:700;padding:18px 22px">
-        <div class="chart-title">What heat did to traffic police (% of participants reporting)</div>
-        <div class="chart-sub">Symptoms at baseline (April–early June 2015) and perceived lost wages · Raval et al. (2018)</div>
-        <div class="chart" data-chart="symptoms" style="width:700px;height:250px"></div>
-      </div>
-    </div>
+<!-- ================= SCENE 5 · INTERCONNECTIONS ================= -->
+<section class="scene" data-label="Interconnections" data-steps="3">
+  <div class="bg kb blur" style="background-image:url(assets/img/community.jpg); --o:.28" data-in="0"></div>
+  <div class="headline">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Environmental · social · economic</p>
+    <h2 class="h1 kt" data-in="0" style="--d:500ms">One problem. <em>Three dimensions.</em></h2>
   </div>
-
-  <footer class="src"><b>Sources:</b> Raval et al. (2018); Vellingiri et al. (2020); Mohammad et al. (2019). Click a zone of the diagram to see how the dimensions interact.</footer>
+  <div class="venn">
+    <div class="c r-scale" data-in="0" style="left:190px; top:0; --c:#3ccf8e; --d:900ms"></div>
+    <div class="c r-scale" data-in="0" style="left:40px; top:250px; --c:#4aa8ff; --d:1150ms"></div>
+    <div class="c r-scale" data-in="0" style="left:340px; top:250px; --c:#ffb627; --d:1400ms"></div>
+    <p class="l r-fade" data-in="0" style="left:280px; top:70px; --d:1300ms">Environment<small>heat-storing surfaces</small></p>
+    <p class="l r-fade" data-in="0" style="left:40px; top:480px; --d:1500ms">Society<small>who is exposed</small></p>
+    <p class="l r-fade" data-in="0" style="left:520px; top:480px; --d:1700ms">Economy<small>costs &amp; livelihoods</small></p>
+    <p class="o r-fade" data-in="1" style="left:110px; top:225px">exposure</p>
+    <p class="o r-fade" data-in="1" style="left:510px; top:225px; --d:200ms">cost of cooling</p>
+    <p class="o r-fade" data-in="1" style="left:310px; top:600px; --d:400ms">lost income</p>
+    <p class="core r-scale" data-in="1" style="--d:700ms">Unequal protection</p>
+  </div>
+  <div class="wages">
+    <p class="kicker r-fade" data-in="2">What heat did to traffic police</p>
+    <p class="giant count r-blur" data-in="2" style="--d:200ms" data-to="63" data-dec="0" data-suffix="%" data-dur="1400">63%</p>
+    <p class="say kt" data-in="2" style="--d:600ms">lost wages <em>they linked to heat.</em></p>
+    <div class="sym" data-in="2" style="--d:1200ms">
+      <span>Heavy sweating</span><i style="--v:.94; --i:0"></i><b>94%</b>
+      <span>Intense thirst</span><i style="--v:.94; --i:1"></i><b>94%</b>
+      <span>Dry mouth</span><i style="--v:.81; --i:2"></i><b>81%</b>
+      <span>Lost work capacity</span><i style="--v:.69; --i:3"></i><b>69%</b>
+      <span>Loss of coordination</span><i style="--v:.56; --i:4"></i><b>56%</b>
+    </div>
+    <p class="cap r-fade" data-in="2" style="--d:1800ms; margin-top:22px">% of participants reporting, April–June 2015 · Raval et al. (2018)</p>
+  </div>
   <aside class="notes">
-    <ul>
-      <li>Click the overlaps: the point is that these are <b>linked</b>, not three separate lists.</li>
-      <li>Environmental: built surfaces, roofs and roads store heat; vegetation cools but needs water.</li>
-      <li>Social: the same temperature creates different risks for workers, children, older people and the sick.</li>
-      <li>Economic: heat reduces work capacity and raises health and cooling costs. 63% of traffic police reported lost wages they linked to heat.</li>
-      <li>Centre: <b>unequal protection</b> is where all three meet.</li>
-    </ul>
+    <p>The point: these dimensions are linked, not three separate lists. Environmental: built surfaces, roofs and roads store heat; vegetation cools but needs water. Social: the same temperature creates different risks for workers, children, older people and the sick. Economic: heat reduces work capacity and raises health and cooling costs.</p>
+    <p>Overlaps: environment × society = exposure; environment × economy = the cost of cooling (trees need water, roofs need money); society × economy = lost income. Centre: unequal protection is where all three meet.</p>
+    <p>Evidence: 63% of traffic police reported lost wages they linked to heat. If workers lose income when resting, protection becomes a burden.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     6 · SYSTEMS MAP
-     ===================================================== -->
-<section class="slide" data-title="Systems map">
-  <header class="s-head" style="display:flex;justify-content:space-between;align-items:flex-end">
-    <div>
-      <div class="kicker anim fade"><span class="num">06</span> Systems / interconnection map</div>
-      <h2 class="anim" style="--d:100">How the <em>heat risk</em> is produced</h2>
-    </div>
-    <div class="anim fade" style="--d:600;display:flex;flex-direction:column;align-items:flex-end;gap:12px">
-      <div class="sys-legend">
-        <span><i style="background:#8a7466"></i>drives</span>
-        <span><i style="background:var(--hot)"></i>harm</span>
-        <span><i style="background:var(--green)"></i>cooling / feedback</span>
-      </div>
-      <button class="btn" id="traceBtn">▶ Trace the pathway</button>
-    </div>
-  </header>
-
-  <div class="sys-wrap anim fade" style="--d:300">
-    <svg class="sys-svg" id="sysmap" viewBox="0 0 1424 600" role="img" aria-label="Systems map of urban heat risk"></svg>
-    <div class="card sys-info" id="sysInfo"><h3>Hover or click a box</h3><p>Each box is a factor; arrows show how one influences another.</p></div>
+<!-- ================= SCENE 6 · SYSTEMS MAP ================= -->
+<section class="scene" data-label="Systems map" data-steps="4">
+  <div class="bg kb kb2" style="background-image:url(assets/img/thermal.jpg); --o:.26" data-in="0"></div>
+  <div class="headline">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Systems / interconnection map</p>
+    <h2 class="h1 kt" data-in="0" style="--d:500ms">How heat <em>becomes harm.</em></h2>
   </div>
-
-  <footer class="src"><b>Team-developed systems map</b> combining relationships discussed in the cited studies. Arrows are hypotheses to be tested locally, not measured causal coefficients.</footer>
+  <div class="sys" id="sysmap"></div>
+  <div class="sys-legend r-fade" data-in="3" style="--d:2400ms"><span><i style="background:#ff8a3d"></i>drives</span><span><i style="background:#ff5a4a"></i>harm</span><span><i style="background:#3ccf8e"></i>cooling &amp; feedback</span></div>
+  <p class="footnote r-fade" data-in="3" style="--d:2600ms; right:600px">Team-developed map. Arrows are hypotheses to test locally, not measured effects.</p>
   <aside class="notes">
-    <ul>
-      <li>Click "Trace the pathway" and talk through it: urban expansion → heat-storing materials → local heat exposure (day, night, indoor) → unequal vulnerability → health and work effects.</li>
-      <li>Vegetation and shade provide a cooling service that pushes exposure down.</li>
-      <li>Local adaptation (shade, cool roofs, water, rest, alerts) acts on exposure, and the feedback loop (measure, maintain, revise) shapes future ward planning.</li>
-      <li>Be clear: the arrows are hypotheses to test locally, not measured effects.</li>
-    </ul>
+    <p>Urban expansion → heat-storing roof, road and surface materials.</p>
+    <p>Materials → local heat exposure (day, night, indoor). Vegetation and shade provide a cooling service that pushes exposure down.</p>
+    <p>Exposure × unequal access → unequal vulnerability → health and work effects: the harm.</p>
+    <p>Local adaptation (shade, cool roofs, water, rest, alerts) is the response, and the feedback loop (measure, maintain, revise) shapes future ward planning. Be clear: the arrows are hypotheses to test locally, not measured effects.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     7 · BLUEPRINT
-     ===================================================== -->
-<section class="slide" data-title="Transformation blueprint">
-  <header class="s-head" style="margin-bottom:18px">
-    <div class="kicker anim fade"><span class="num">07</span> Local SDG transformation blueprint</div>
-  </header>
-
-  <div class="bp-top">
-    <div class="bp-title anim" style="--d:150">
-      <div class="name">Heat-Safe Ahmedabad Neighbourhoods &amp; Workplaces (HSANW)</div>
-      <p class="obj"><b>Objective:</b> reduce avoidable heat exposure through a 12-month ward-level pilot combining risk mapping, passive cooling, shade, water, worker protection and health communication. It <b>builds on Ahmedabad's existing Heat Action Plan</b> rather than replacing it.</p>
-    </div>
-    <div class="bp-facts anim right" style="--d:300">
-      <div class="stat"><div class="v"><span data-count="12">12</span><small> months</small></div><div class="l">pilot duration</div></div>
-      <div class="stat"><div class="v"><span data-count="2">2</span><small> wards</small></div><div class="l">selected by AMC using risk data (not yet chosen)</div></div>
+<!-- ================= SCENE 7 · BLUEPRINT ================= -->
+<section class="scene" data-label="Local SDG transformation blueprint" data-steps="6">
+  <div class="bg kb" style="background-image:url(assets/img/jute.jpg); --o:.3" data-in="0"></div>
+  <div class="shade shade-full" style="--o:.35" data-in="0"></div>
+  <div class="bp-hero" data-in="0" data-out="1">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Local SDG transformation blueprint</p>
+    <h2 class="display kt" data-in="0" style="--d:600ms">Heat-Safe <em>Ahmedabad</em></h2>
+    <p class="lede r-fade" data-in="0" style="--d:1400ms">Neighbourhoods &amp; Workplaces: a ward-level pilot that builds on the city's Heat Action Plan rather than replacing it.</p>
+    <div class="facts r-rise" data-in="0" style="--d:1900ms">
+      <div><b>12</b><span>months</span></div><div><b>2</b><span>wards, chosen from risk data</span></div><div><b>5</b><span>actions</span></div>
     </div>
   </div>
-
-  <div class="bp-filter anim fade" style="--d:450" id="bpFilter">
-    <span>Show contribution to:</span>
-    <button class="sdg-chip" style="--c:var(--sdg-11)" data-sdg="11"><b>11</b>Cities</button>
-    <button class="sdg-chip" style="--c:var(--sdg-3)" data-sdg="3"><b>3</b>Health</button>
-    <button class="sdg-chip" style="--c:var(--sdg-13)" data-sdg="13"><b>13</b>Climate</button>
-    <button class="sdg-chip" style="--c:var(--sdg-8)" data-sdg="8"><b>8</b>Decent work</button>
+  <div class="headline" data-in="1">
+    <p class="kicker r-fade" data-in="1">Heat-Safe Ahmedabad · five actions</p>
+    <h2 class="h1 kt" data-in="1" style="--d:200ms">Five moves, <em>one ward at a time.</em></h2>
   </div>
-
-  <div class="actions" id="actions">
-    <article class="card action anim" style="--d:550" data-sdgs="11 13">
-      <div class="ico" style="color:var(--heat-2)"><svg><use href="#i-map"/></svg></div>
-      <h3>1 · Map risk before building</h3>
-      <p>Overlay land-surface temperature and land cover with housing type, vulnerable populations, outdoor-work sites, clinics and shade/water access. Field-check at different times of day.</p>
-      <div class="chips"><span class="sdg-chip" style="--c:var(--sdg-11)"><b>11</b>11.5</span><span class="sdg-chip" style="--c:var(--sdg-13)"><b>13</b>13.1</span></div>
-    </article>
-    <article class="card action anim" style="--d:650" data-sdgs="8 3">
-      <div class="ico" style="color:var(--heat-2)"><svg><use href="#i-worker"/></svg></div>
-      <h3>2 · Protect outdoor workers</h3>
-      <p>Shaded rest and drinking-water points at junctions, markets and worksites; heat-triggered work–rest schedules, task rotation and emergency referral agreed with employers and workers.</p>
-      <div class="chips"><span class="sdg-chip" style="--c:var(--sdg-8)"><b>8</b>8.8</span><span class="sdg-chip" style="--c:var(--sdg-3)"><b>3</b>3.d</span></div>
-    </article>
-    <article class="card action anim" style="--d:750" data-sdgs="11 3 13">
-      <div class="ico" style="color:var(--heat-2)"><svg><use href="#i-home"/></svg></div>
-      <h3>3 · Cool vulnerable homes</h3>
-      <p>Roof assessments and a small, consent-based cool-roof pilot with safe, locally tested materials. Measure indoor temperature before and after, against comparable homes.</p>
-      <div class="chips"><span class="sdg-chip" style="--c:var(--sdg-11)"><b>11</b>11.5</span><span class="sdg-chip" style="--c:var(--sdg-3)"><b>3</b>3.d</span><span class="sdg-chip" style="--c:var(--sdg-13)"><b>13</b>13.1</span></div>
-    </article>
-    <article class="card action anim" style="--d:850" data-sdgs="11 3">
-      <div class="ico" style="color:var(--heat-2)"><svg><use href="#i-route"/></svg></div>
-      <h3>4 · Create cooler public routes</h3>
-      <p>Shade at walking approaches to transit stops, schools, clinics and markets. Native, drought-tolerant trees where water allows, plus temporary shade while canopy grows.</p>
-      <div class="chips"><span class="sdg-chip" style="--c:var(--sdg-11)"><b>11</b>11.7</span><span class="sdg-chip" style="--c:var(--sdg-3)"><b>3</b>3.d</span></div>
-    </article>
-    <article class="card action anim" style="--d:950" data-sdgs="3 13">
-      <div class="ico" style="color:var(--heat-2)"><svg><use href="#i-bell"/></svg></div>
-      <h3>5 · Strengthen HAP reach</h3>
-      <p>Ward-level warnings through health workers, schools, resident groups, workplaces and media, including people <b>without smartphones</b>, with practical advice on hydration and symptoms.</p>
-      <div class="chips"><span class="sdg-chip" style="--c:var(--sdg-3)"><b>3</b>3.d</span><span class="sdg-chip" style="--c:var(--sdg-13)"><b>13</b>13.3</span></div>
-    </article>
+  <div class="strip">
+    <div class="card r-up" data-in="1" style="--d:500ms"><div class="ph" style="background-image:url(assets/img/satellite-crop.jpg)"><span class="no">1</span></div><div class="bd"><h4>Map the risk</h4><p>Heat, housing, workers and shade on one map.</p><div class="chips"><i style="--c:#fd9d24">11.5</i><i style="--c:#3f7e44">13.1</i></div></div></div>
+    <div class="card r-up" data-in="2"><div class="ph" style="background-image:url(assets/img/meeting.jpg)"><span class="no">2</span></div><div class="bd"><h4>Protect outdoor workers</h4><p>Shade, water and work–rest hours agreed with workers.</p><div class="chips"><i style="--c:#a21942">8.8</i><i style="--c:#4c9f38">3.d</i></div></div></div>
+    <div class="card r-up" data-in="3"><div class="ph" style="background-image:url(assets/img/jute.jpg)"><span class="no">3</span></div><div class="bd"><h4>Cool vulnerable homes</h4><p>A consent-based cool-roof pilot, measured.</p><div class="chips"><i style="--c:#fd9d24">11.5</i><i style="--c:#4c9f38">3.d</i><i style="--c:#3f7e44">13.1</i></div></div></div>
+    <div class="card r-up" data-in="4"><div class="ph" style="background-image:url(assets/img/shadenet.jpg)"><span class="no">4</span></div><div class="bd"><h4>Cooler public routes</h4><p>Shade on the walk to school, clinic and bus.</p><div class="chips"><i style="--c:#fd9d24">11.7</i><i style="--c:#4c9f38">3.d</i></div></div></div>
+    <div class="card r-up" data-in="5"><div class="ph" style="background-image:url(assets/img/healthworker.jpg)"><span class="no">5</span></div><div class="bd"><h4>Warnings for everyone</h4><p>Through health workers and schools, not just phones.</p><div class="chips"><i style="--c:#4c9f38">3.d</i><i style="--c:#3f7e44">13.3</i></div></div></div>
   </div>
-
-  <footer class="src">Each action responds to a factor in the systems map: exposure (2, 4), materials (3), unequal vulnerability (1, 3) and warnings that reach people (5). Click a goal above to filter.</footer>
   <aside class="notes">
-    <ul>
-      <li>Title and objective first. Stress it <b>builds on the existing HAP</b>; we're not reinventing it.</li>
-      <li>Wards are not yet chosen; AMC selects two using exposure, housing vulnerability, outdoor-worker concentration and service access.</li>
-      <li>Walk through the five actions and link each one back to the systems map.</li>
-      <li>Click the SDG chips to show the SDG contribution of each action.</li>
-    </ul>
+    <p>Heat-Safe Ahmedabad Neighbourhoods &amp; Workplaces (HSANW): a 12-month ward-level pilot combining risk mapping, passive cooling, shade, water, worker protection and health communication. It builds on the existing Heat Action Plan. Wards are not yet chosen; AMC selects two using exposure, housing vulnerability, outdoor-worker concentration and service access.</p>
+    <p>1 Map risk before building: overlay surface temperature and land cover with housing, vulnerable people, outdoor-work sites, clinics, shade and water; field-check by day and night. (11.5, 13.1)</p>
+    <p>2 Protect outdoor workers: shaded rest and drinking water at junctions, markets and worksites; heat-triggered work–rest schedules, task rotation and emergency referral agreed with employers and workers. (8.8, 3.d)</p>
+    <p>3 Cool vulnerable homes: roof assessments and a small consent-based cool-roof pilot with safe, locally tested materials (the photo is a wet gunny-bag roof from the HAP); measure indoor temperature against comparable homes. (11.5, 3.d, 13.1)</p>
+    <p>4 Cooler public routes: shade at walking approaches to transit stops, schools, clinics and markets; native drought-tolerant trees where water allows, plus temporary shade (green netting, as in the photo). (11.7, 3.d)</p>
+    <p>5 Strengthen HAP reach: ward-level warnings through health workers, schools, resident groups, workplaces and media, including people without smartphones. (3.d, 13.3) Each action answers a factor in the systems map.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     8 · STAKEHOLDERS & IMPLEMENTATION
-     ===================================================== -->
-<section class="slide" data-title="Stakeholders &amp; implementation">
-  <header class="s-head" style="margin-bottom:20px">
-    <div class="kicker anim fade"><span class="num">08</span> Stakeholder roles &amp; implementation approach</div>
-    <h2 class="anim" style="--d:100">A <em>12-month pilot</em> in five stages</h2>
-  </header>
-
-  <div class="gantt anim fade" style="--d:250" id="gantt">
-    <div class="gantt-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="months"><span></span><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span><span>M9</span><span>M10</span><span>M11</span><span>M12</span></div>
+<!-- ================= SCENE 8 · IMPLEMENTATION ================= -->
+<section class="scene" data-label="Stakeholders &amp; implementation" data-steps="2">
+  <div class="bg kb blur" style="background-image:url(assets/img/meeting.jpg); --o:.3" data-in="0"></div>
+  <div class="headline">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Stakeholder roles &amp; implementation</p>
+    <h2 class="h1 kt" data-in="0" style="--d:500ms">Twelve months. <em>Five stages.</em></h2>
   </div>
-
-  <div class="impl-bottom">
-    <div class="card stage-detail anim" style="--d:900" id="stageDetail"></div>
-    <div class="card anim" style="--d:1000">
-      <div class="lbl-applied" style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--heat-2);margin-bottom:12px">Who does what</div>
-      <div class="stake-grid">
-        <div class="stake"><b>🏛 AMC &amp; ward offices</b>Nodal officer, planning, procurement, public spaces</div>
-        <div class="stake"><b>🌡 IMD</b>Forecasts that trigger heat alerts</div>
-        <div class="stake"><b>🏥 Health services</b>Heat-illness care, records, health-worker outreach</div>
-        <div class="stake"><b>👷 Employers &amp; labour / traffic depts</b>Work–rest schedules, rest points, protocols</div>
-        <div class="stake"><b>🏘 Residents &amp; worker groups</b>Co-design, consent, feedback, maintenance</div>
-        <div class="stake"><b>🤝 NGOs, schools &amp; universities</b>Mobilising, awareness, measurement support</div>
-      </div>
-      <p class="note-line" style="margin-top:10px">Resources: staff, mobilisers, roof materials, shade, water points, trees, loggers and monitoring funds. Costing follows site selection.</p>
+  <div class="tl" data-in="0" style="--d:0ms">
+    <div class="months"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span><span>M9</span><span>M10</span><span>M11</span><span>M12</span></div>
+    <div class="segs">
+      <div class="seg" style="grid-column:1/3; --c:#f6b042; --t:.4s"><b>Diagnose &amp; co-design</b><em>M1–2</em><span>risk map · baseline · sites</span></div>
+      <div class="seg" style="grid-column:3/5; --c:#f39a3a; --t:1.4s"><b>Prepare</b><em>M3–4</em><span>designs · protocols</span></div>
+      <div class="seg" style="grid-column:5/9; --c:#f07a2e; --t:2.4s"><b>Implement</b><em>M5–8</em><span>roofs · shade · water points · training</span></div>
+      <div class="seg" style="grid-column:9/12; --c:#46b46f; --t:4.4s"><b>Monitor &amp; adapt</b><em>M9–11</em><span>readings · checks · feedback</span></div>
+      <div class="seg" style="grid-column:12/13; --c:#4c9be8; --t:5.8s"><b>Evaluate</b><em>12</em><span>scale?</span></div>
     </div>
+    <div class="playhead"></div>
   </div>
-
-  <footer class="src">Indicative timeline from the team's blueprint. Click a stage to see its lead roles and outputs.</footer>
+  <div class="who">
+    <div class="r-up" data-in="1" style="--d:0ms"><div class="ic"><svg aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M240.1 4.2c9.8-5.6 21.9-5.6 31.8 0l171.8 98.1L448 104l0 .9 47.9 27.4c12.6 7.2 18.8 22 15.1 36s-16.4 23.8-30.9 23.8L32 192c-14.5 0-27.2-9.8-30.9-23.8s2.5-28.8 15.1-36L64 104.9l0-.9 4.4-1.6L240.1 4.2zM64 224l64 0 0 192 40 0 0-192 64 0 0 192 48 0 0-192 64 0 0 192 40 0 0-192 64 0 0 196.3c.6 .3 1.2 .7 1.8 1.1l48 32c11.7 7.8 17 22.4 12.9 35.9S494.1 512 480 512L32 512c-14.1 0-26.5-9.2-30.6-22.7s1.1-28.1 12.9-35.9l48-32c.6-.4 1.2-.7 1.8-1.1L64 224z"></path></svg></div><b>AMC &amp; wards</b><span>lead, plan, procure</span></div>
+    <div class="r-up" data-in="1" style="--d:150ms"><div class="ic"><svg aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M416 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0 128A96 96 0 1 0 416 0a96 96 0 1 0 0 192zM96 112c0-26.5 21.5-48 48-48s48 21.5 48 48l0 164.5c0 17.3 7.1 31.9 15.3 42.5C217.8 332.6 224 349.5 224 368c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-18.5 6.2-35.4 16.7-48.9C88.9 308.4 96 293.8 96 276.5L96 112zM144 0C82.1 0 32 50.2 32 112l0 164.4c0 .1-.1 .3-.2 .6c-.2 .6-.8 1.6-1.7 2.8C11.2 304.2 0 334.8 0 368c0 79.5 64.5 144 144 144s144-64.5 144-144c0-33.2-11.2-63.8-30.1-88.1c-.9-1.2-1.5-2.2-1.7-2.8c-.1-.3-.2-.5-.2-.6L256 112C256 50.2 205.9 0 144 0zm0 416c26.5 0 48-21.5 48-48c0-20.9-13.4-38.7-32-45.3L160 112c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 210.7c-18.6 6.6-32 24.4-32 45.3c0 26.5 21.5 48 48 48z"></path></svg></div><b>IMD</b><span>forecasts trigger alerts</span></div>
+    <div class="r-up" data-in="1" style="--d:300ms"><div class="ic"><svg aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M192 48c0-26.5 21.5-48 48-48L400 0c26.5 0 48 21.5 48 48l0 464-80 0 0-80c0-26.5-21.5-48-48-48s-48 21.5-48 48l0 80-80 0 0-464zM48 96l112 0 0 416L48 512c-26.5 0-48-21.5-48-48L0 320l80 0c8.8 0 16-7.2 16-16s-7.2-16-16-16L0 288l0-64 80 0c8.8 0 16-7.2 16-16s-7.2-16-16-16L0 192l0-48c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48l0 48-80 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l80 0 0 64-80 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l80 0 0 144c0 26.5-21.5 48-48 48l-112 0 0-416 112 0zM312 64c-8.8 0-16 7.2-16 16l0 24-24 0c-8.8 0-16 7.2-16 16l0 16c0 8.8 7.2 16 16 16l24 0 0 24c0 8.8 7.2 16 16 16l16 0c8.8 0 16-7.2 16-16l0-24 24 0c8.8 0 16-7.2 16-16l0-16c0-8.8-7.2-16-16-16l-24 0 0-24c0-8.8-7.2-16-16-16l-16 0z"></path></svg></div><b>Health services</b><span>care, records, outreach</span></div>
+    <div class="r-up" data-in="1" style="--d:450ms"><div class="ic"><svg aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M256 32c-17.7 0-32 14.3-32 32l0 2.3 0 99.6c0 5.6-4.5 10.1-10.1 10.1c-3.6 0-7-1.9-8.8-5.1L157.1 87C83 123.5 32 199.8 32 288l0 64 512 0 0-66.4c-.9-87.2-51.7-162.4-125.1-198.6l-48 83.9c-1.8 3.2-5.2 5.1-8.8 5.1c-5.6 0-10.1-4.5-10.1-10.1l0-99.6 0-2.3c0-17.7-14.3-32-32-32l-64 0zM16.6 384C7.4 384 0 391.4 0 400.6c0 4.7 2 9.2 5.8 11.9C27.5 428.4 111.8 480 288 480s260.5-51.6 282.2-67.5c3.8-2.8 5.8-7.2 5.8-11.9c0-9.2-7.4-16.6-16.6-16.6L16.6 384z"></path></svg></div><b>Employers &amp; labour</b><span>work–rest schedules</span></div>
+    <div class="r-up" data-in="1" style="--d:600ms"><div class="ic"><svg aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c.2 35.5-28.5 64.3-64 64.3l-320.4 0c-35.3 0-64-28.7-64-64l0-160.4-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24zM352 224a64 64 0 1 0 -128 0 64 64 0 1 0 128 0zm-96 96c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16l192 0c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80l-64 0z"></path></svg></div><b>Residents &amp; workers</b><span>co-design, consent</span></div>
+    <div class="r-up" data-in="1" style="--d:750ms"><div class="ic"><svg aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8 512 128l-.7 0-3.9-2.5L434.8 79c-15.3-9.8-33.2-15-51.4-15c-21.8 0-43 7.5-60 21.2zm22.8 124.4l-51.7 40.2C263 274.4 217.3 268 193.7 235.6c-22.2-30.5-16.6-73.1 12.7-96.8l83.2-67.3c-11.6-4.9-24.1-7.4-36.8-7.4C234 64 215.7 69.6 200 80l-72 48 0 224 28.2 0 91.4 83.4c19.6 17.9 49.9 16.5 67.8-3.1c5.5-6.1 9.2-13.2 11.1-20.6l17 15.6c19.5 17.9 49.9 16.6 67.8-2.9c4.5-4.9 7.8-10.6 9.9-16.5c19.4 13 45.8 10.3 62.1-7.5c17.9-19.5 16.6-49.9-2.9-67.8l-134.2-123zM16 128c-8.8 0-16 7.2-16 16L0 352c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32l0-224-80 0zM48 320a16 16 0 1 1 0 32 16 16 0 1 1 0-32zM544 128l0 224c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32l0-208c0-8.8-7.2-16-16-16l-80 0zm32 208a16 16 0 1 1 32 0 16 16 0 1 1 -32 0z"></path></svg></div><b>NGOs &amp; universities</b><span>mobilise, measure</span></div>
+  </div>
   <aside class="notes">
-    <ul>
-      <li>Five stages: Diagnose &amp; co-design (M1–2) → Prepare &amp; procure (M3–4) → Implement (M5–8) → Monitor &amp; adapt (M9–11) → Evaluate &amp; scale (M12).</li>
-      <li>Click stages to show lead roles and outputs; point to the stakeholder grid.</li>
-      <li>Resources: we deliberately avoid inventing a budget; costing follows site selection and quotations.</li>
-    </ul>
+    <p>The playhead runs through the five stages: Diagnose &amp; co-design (M1–2) → Prepare &amp; procure (M3–4) → Implement (M5–8) → Monitor &amp; adapt (M9–11) → Evaluate &amp; scale (M12).</p>
+    <p>Who does what: AMC and ward offices (nodal officer, planning, procurement, public spaces); IMD (forecasts that trigger heat alerts); health services (heat-illness care, records, health-worker outreach); employers, labour and traffic departments (work–rest schedules, rest points, protocols); residents and worker groups (co-design, consent, feedback, maintenance); NGOs, schools and universities (mobilising, awareness, measurement).</p>
+    <p>Resources: staff, mobilisers, roof materials, shade, water points, trees, loggers and monitoring funds. We deliberately avoid inventing a budget; costing follows site selection.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     9 · OUTCOMES & INDICATORS
-     ===================================================== -->
-<section class="slide" data-title="Outcomes &amp; indicators">
-  <header class="s-head" style="margin-bottom:18px">
-    <div class="kicker anim fade"><span class="num">09</span> Expected outcomes &amp; indicators</div>
-    <h2 class="anim" style="--d:100">How we'd <em>know it's working</em></h2>
-  </header>
-
-  <div class="outcomes">
-    <div class="card outcome anim" style="--d:200"><div class="ico" style="color:var(--green)"><svg><use href="#i-home"/></svg></div><p>Cooler treated homes</p></div>
-    <div class="card outcome anim" style="--d:280"><div class="ico" style="color:var(--green)"><svg><use href="#i-drop"/></svg></div><p>Shade &amp; water for outdoor workers</p></div>
-    <div class="card outcome anim" style="--d:360"><div class="ico" style="color:var(--green)"><svg><use href="#i-bell"/></svg></div><p>Stronger heat-health awareness</p></div>
-    <div class="card outcome anim" style="--d:440"><div class="ico" style="color:var(--green)"><svg><use href="#i-shield"/></svg></div><p>Better ward-level readiness</p></div>
+<!-- ================= SCENE 9 · OUTCOMES ================= -->
+<section class="scene" data-label="Outcomes &amp; indicators" data-steps="1">
+  <div class="bg kb kb2 blur" style="background-image:url(assets/img/mother.jpg); --o:.3" data-in="0"></div>
+  <div class="headline">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Expected outcomes &amp; indicators</p>
+    <h2 class="h1 kt" data-in="0" style="--d:500ms">How we'd know <em>it's working.</em></h2>
   </div>
-
-  <div class="indicators" id="indicators">
-    <div class="card ind anim" style="--d:500">
-      <h3>Indoor heat in treated homes</h3>
-      <div class="tags"><span class="tag env">Environmental</span><span class="tag soc">Social</span></div>
-      <div class="gauge" data-pct="100" data-color="var(--heat)"><svg viewBox="0 0 108 108"><circle class="track" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46"/></svg><div class="num">≥1°C<small>cooler</small></div></div>
-      <p class="method">Daily indoor loggers; compare before/after and with matched homes. A 1°C drop is a proposed minimum signal, not a promise.</p>
-    </div>
-    <div class="card ind anim" style="--d:580">
-      <h3>Safe water &amp; shade availability</h3>
-      <div class="tags"><span class="tag soc">Social</span></div>
-      <div class="gauge" data-pct="90" data-color="var(--cool)"><svg viewBox="0 0 108 108"><circle class="track" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46"/></svg><div class="num">≥90%<small>days on</small></div></div>
-      <p class="method">Monthly functionality audit at every designated site during the heat season.</p>
-    </div>
-    <div class="card ind anim" style="--d:660">
-      <h3>Worker protection coverage</h3>
-      <div class="tags"><span class="tag soc">Social</span><span class="tag eco">Economic</span></div>
-      <div class="gauge" data-pct="80" data-color="var(--heat-2)"><svg viewBox="0 0 108 108"><circle class="track" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46"/></svg><div class="num">≥80%<small>covered</small></div></div>
-      <p class="method">Training register and worksite checklist; record rest and water access for targeted workers.</p>
-    </div>
-    <div class="card ind anim" style="--d:740">
-      <h3>Tree &amp; shade asset survival</h3>
-      <div class="tags"><span class="tag env">Environmental</span></div>
-      <div class="gauge" data-pct="80" data-color="var(--green)"><svg viewBox="0 0 108 108"><circle class="track" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46"/></svg><div class="num">≥80%<small>survive</small></div></div>
-      <p class="method">Count surviving trees and inspect shade structures at 6 and 12 months, with a replacement plan.</p>
-    </div>
-    <div class="card ind anim" style="--d:820">
-      <h3>Heat-health service use</h3>
-      <div class="tags"><span class="tag hlth">Health</span></div>
-      <div class="gauge" data-pct="0" data-color="var(--hot)"><svg viewBox="0 0 108 108"><circle class="track" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46"/></svg><div class="num" style="font-size:20px">Trend<small>vs baseline</small></div></div>
-      <p class="method">Heat-related visits at participating clinics vs baseline and alert days. More awareness may <i>raise</i> reporting, so clinic cases alone aren't a success measure.</p>
-    </div>
-    <div class="card ind anim" style="--d:900">
-      <h3>Work disruption &amp; household cost</h3>
-      <div class="tags"><span class="tag eco">Economic</span></div>
-      <div class="gauge" data-pct="0" data-color="var(--heat-2)"><svg viewBox="0 0 108 108"><circle class="track" cx="54" cy="54" r="46"/><circle class="val" cx="54" cy="54" r="46"/></svg><div class="num" style="font-size:20px">Assess<small>shifts &amp; ₹</small></div></div>
-      <p class="method">Worker-reported missed shifts and household cooling spend: protection must not shift costs onto workers.</p>
-    </div>
+  <div class="metrics">
+    <div class="metric r-rise" data-in="0" style="--d:1000ms"><p class="v">≥1°C</p><b>cooler treated homes</b><span>indoor loggers vs matched homes</span></div>
+    <div class="metric r-rise" data-in="0" style="--d:1200ms"><p class="v count" data-in="0" data-to="90" data-suffix="%" data-dec="0" style="--d:1200ms">90%</p><b>of days, water &amp; shade work</b><span>monthly audit of every site</span></div>
+    <div class="metric r-rise" data-in="0" style="--d:1400ms"><p class="v count" data-in="0" data-to="80" data-suffix="%" data-dec="0" style="--d:1400ms">80%</p><b>of target workers covered</b><span>training register, worksite checks</span></div>
+    <div class="metric r-rise" data-in="0" style="--d:1600ms"><p class="v count" data-in="0" data-to="80" data-suffix="%" data-dec="0" style="--d:1600ms">80%</p><b>of trees &amp; shade survive</b><span>checked at 6 and 12 months</span></div>
+    <div class="metric r-rise" data-in="0" style="--d:1800ms"><p class="v">Trend</p><b>heat-health visits vs baseline</b><span>awareness can raise reporting</span></div>
+    <div class="metric r-rise" data-in="0" style="--d:2000ms"><p class="v">₹</p><b>no cost shifted onto workers</b><span>missed shifts, cooling spend</span></div>
   </div>
-
-  <footer class="src">Rings show <b>proposed targets</b>, not results. Thresholds to be confirmed after a baseline; data disaggregated by age, sex, occupation, housing and neighbourhood.</footer>
+  <p class="footnote r-fade" data-in="0" style="--d:2400ms">Proposed targets, not results. Baseline first; data split by age, sex, occupation, housing and neighbourhood.</p>
   <aside class="notes">
-    <ul>
-      <li>Expected outcomes are <b>proposals, not achieved results</b>. Say this clearly.</li>
-      <li>The six indicators cover environmental, social, economic and health outcomes (the brief needs at least four, across all three dimensions).</li>
-      <li>Explain why clinic cases alone are a poor success measure: better awareness can increase reporting.</li>
-      <li>Compare periods fairly: record weather severity, alert days and asset uptime.</li>
-    </ul>
+    <p>Expected outcomes are proposals, not achieved results. Say this clearly.</p>
+    <p>Six indicators cover environmental, social, economic and health outcomes (the brief needs at least four, across all three dimensions): indoor heat in treated homes (≥1°C, a proposed minimum signal); safe water and shade available (≥90% of days); worker protection coverage (≥80%); tree and shade survival (≥80%); heat-health service use (trend vs baseline); work disruption and household cost.</p>
+    <p>Clinic cases alone are a poor success measure: better awareness can increase reporting. Compare periods fairly: record weather severity, alert days and asset uptime.</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     10 · CHALLENGES, TRADE-OFFS & CONCLUSION
-     ===================================================== -->
-<section class="slide" data-title="Challenges &amp; conclusion" data-steps="1">
-  <header class="s-head" style="margin-bottom:18px">
-    <div class="kicker anim fade"><span class="num">10</span> Challenges, trade-offs &amp; concluding message</div>
-    <h2 class="anim" style="--d:100">What could go wrong, and <em>what success really means</em></h2>
-  </header>
+<!-- ================= SCENE 10 · CHALLENGES & CONCLUSION ================= -->
+<section class="scene" data-label="Challenges, trade-offs &amp; conclusion" data-steps="5" data-wide="4">
+  <div class="bg kb" style="background-image:url(assets/img/sky2.jpg); --o:.5" data-in="0"></div>
+  <div class="shade shade-full" style="--o:.45" data-in="0"></div>
 
-  <div class="end-layout">
-    <div>
-      <div class="card anim" style="--d:250">
-        <h3>Practical barriers</h3>
-        <div class="risks">
-          <span>Fragmented responsibility</span><span>Weak maintenance</span><span>Insecure tenure</span>
-          <span>Roof costs</span><span>Unreliable water &amp; power</span><span>Tree mortality</span><span>Reaching informal workers</span>
-        </div>
-      </div>
-      <div class="card anim" style="--d:400;margin-top:16px">
-        <h3>Trade-offs we must manage</h3>
-        <div class="seesaws">
-          <div class="seesaw"><div class="gain">🌳 More trees = more shade</div><div class="pivot">⚖️</div><div class="cost">💧 More water demand in a semi-arid city</div></div>
-          <div class="seesaw"><div class="gain">⏰ Work–rest schedules protect health</div><div class="pivot">⚖️</div><div class="cost">₹ Workers may lose pay while resting</div></div>
-          <div class="seesaw"><div class="gain">🏠 Cool roofs cool homes</div><div class="pivot">⚖️</div><div class="cost">🔑 Cost, roof suitability and tenants' consent</div></div>
-        </div>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column">
-      <div class="card evidence anim right" style="--d:550">
-        <h3>Being honest about the evidence</h3>
-        <div class="chart-sub">Heat Action Plan evaluation: estimated average annual deaths avoided (95% CI) · Hess et al. (2018)</div>
-        <div class="chart" data-chart="hap" style="width:640px;height:120px"></div>
-        <p class="note-line">Before/after design with possible confounding: this supports preparedness, but not exclusive credit to the plan. Some studies are small (16 workers, 16 homes).</p>
-      </div>
-      <div class="conclusion anim" style="--d:750">
-        <p>Ahmedabad's heat challenge is <em>unequal exposure and protection</em> in a changing city. Success means <em>reliable protection, shown through transparent monitoring</em>, not counting trees or painted roofs.</p>
-      </div>
-    </div>
+  <div class="headline" data-in="0" data-out="1">
+    <p class="kicker r-fade" data-in="0" style="--d:300ms">Practical barriers</p>
+    <h2 class="h1 kt" data-in="0" style="--d:500ms">What could <em>go wrong?</em></h2>
+  </div>
+  <div class="cloud" data-in="0" data-out="1" style="--d:1200ms">
+    <span style="--i:0; left:140px; top:420px; font-size:76px">Fragmented responsibility</span>
+    <span style="--i:1; left:1180px; top:380px; font-size:58px; --o:.8">Weak maintenance</span>
+    <span style="--i:2; left:300px; top:600px; font-size:62px; --o:.85">Insecure tenure</span>
+    <span style="--i:3; left:960px; top:560px; font-size:84px">Roof costs</span>
+    <span style="--i:4; left:150px; top:770px; font-size:56px; --o:.8">Unreliable water &amp; power</span>
+    <span style="--i:5; left:1080px; top:760px; font-size:66px; --o:.9">Tree mortality</span>
+    <span style="--i:6; left:600px; top:880px; font-size:60px">Reaching informal workers</span>
   </div>
 
-  <div class="thanks frag" data-step="1">
-    <div class="kicker"><span class="num">✦</span> Thank you</div>
-    <h2 style="margin-top:16px">Questions?</h2>
-    <p>The Heat Within · Heat-Safe Ahmedabad Neighbourhoods &amp; Workplaces</p>
-    <div class="members">
-      <ul>
-        <li>Yashraj N. Nadig</li><li>Soham Mahajan</li><li>Pratheek Agarwal</li>
-        <li>Ramesh Kumar</li><li>Izhan</li><li>Nainesh Nallapaneni</li>
-      </ul>
-    </div>
+  <div class="headline" data-in="1" data-out="2">
+    <p class="kicker r-fade" data-in="1">Trade-offs we must manage</p>
+  </div>
+  <div class="trade" data-in="1" data-out="2" style="top:300px">
+    <p class="kt" data-in="1" style="--d:200ms">More trees, <em>more water.</em></p>
+    <p class="kt" data-in="1" style="--d:900ms">Rest breaks, <em>lost pay.</em></p>
+    <p class="kt" data-in="1" style="--d:1600ms">Cool roofs, <em>cost &amp; consent.</em></p>
   </div>
 
-  <footer class="src"><b>Sources:</b> Hess et al. (2018); Raval et al. (2018); Vellingiri et al. (2020); AMC (2018).</footer>
+  <div class="headline" data-in="2" data-out="3">
+    <p class="kicker r-fade" data-in="2">Being honest about the evidence · Hess et al. (2018)</p>
+  </div>
+  <div class="evid" data-in="2" data-out="3" style="top:290px">
+    <p class="giant count r-blur" data-in="2" style="--d:200ms" data-to="1190" data-dec="0" data-sep="1" data-prefix="≈" data-dur="1800">≈1,190</p>
+    <p class="say kt" data-in="2" style="--d:700ms">deaths avoided per year <em>after the Heat Action Plan.</em></p>
+    <div class="ci" data-in="2" style="--d:1300ms">
+      <div class="base"></div><div class="rng" style="left:7.4%; width:93.0%"></div><div class="pt" style="left:53.8%"></div>
+      <span class="lb" style="left:7.4%">162</span><span class="lb" style="left:53.8%; color:var(--gold)">95% CI</span><span class="lb" style="left:100%">2,218</span>
+    </div>
+    <p class="cap r-fade" data-in="2" style="--d:2400ms; margin-top:30px">A before/after estimate with possible confounding: it supports preparedness, not exclusive credit. Some studies are small (16 workers, 16 homes).</p>
+  </div>
+
+  <div class="finale" data-in="3" data-out="4">
+    <p class="say kt" data-in="3" style="--d:300ms">Success isn't counting trees or painted roofs.</p>
+    <p class="say kt" data-in="3" style="--d:1700ms"><em>It's reliable protection for the people most exposed.</em></p>
+  </div>
+
+  <div class="credits" data-in="4">
+    <div class="roll">
+      <h2 class="display">Thank you</h2>
+      <p class="q">Questions?</p>
+      <p class="kicker">The Heat Within · Heat-Safe Ahmedabad Neighbourhoods &amp; Workplaces</p>
+      <p class="names"><span>Yashraj N. Nadig</span><span>Soham Mahajan</span><span>Pratheek Agarwal</span><br><span>Ramesh Kumar</span><span>Izhan</span><span>Nainesh Nallapaneni</span></p>
+      <p class="grp">BBA First Year · Semester I · Group <span class="edit-me">[No.]</span></p>
+    </div>
+  </div>
   <aside class="notes">
-    <ul>
-      <li>Barriers: responsibility is split across departments; assets need maintenance; renters may not be able to change roofs.</li>
-      <li>Trade-offs: trees need water; rest breaks can cost wages; cool roofs depend on cost, structure and consent.</li>
-      <li>Evidence: the HAP evaluation estimated ~1,190 deaths avoided per year, but with a wide interval (162–2,218) and a before/after design.</li>
-      <li>Read the conclusion, then press → for "Questions?". The Q&amp;A is 2 minutes.</li>
-    </ul>
+    <p>Barriers: responsibility is split across departments; assets need maintenance; renters may not be able to change roofs; roof costs; unreliable water and power; tree mortality; reaching informal workers.</p>
+    <p>Trade-offs: trees need water in a semi-arid city; rest breaks can cost wages; cool roofs depend on cost, roof suitability and tenants' consent.</p>
+    <p>Evidence: the HAP evaluation estimated about 1,190 deaths avoided per year, with a wide interval (162–2,218) and a before/after design.</p>
+    <p>Conclusion, read slowly: Ahmedabad's heat challenge is unequal exposure and protection in a changing city. Success means reliable protection, shown through transparent monitoring, not counting trees or painted roofs.</p>
+    <p>End credits: thank the audience and take questions (about 2 minutes).</p>
   </aside>
 </section>
 
-<!-- =====================================================
-     APPENDIX · REFERENCES
-     ===================================================== -->
-<section class="slide" data-title="Appendix: references">
-  <header class="s-head">
-    <div class="kicker anim fade"><span class="num">A</span> Appendix</div>
-    <h2 class="anim" style="--d:100">References</h2>
-  </header>
-  <div class="refs anim" style="--d:250">
-    <p>Ahmedabad Municipal Corporation. (2018). <i>Ahmedabad Heat Action Plan 2018: Guide to Extreme Heat Planning in Ahmedabad, India (Easy Read Version)</i>. AMC.</p>
+<!-- ================= APPENDIX ================= -->
+<section class="scene" data-label="Appendix · references" data-steps="1" data-appendix="1">
+  <div class="headline">
+    <p class="kicker r-fade" data-in="0">Appendix</p>
+    <h2 class="h1 kt" data-in="0" style="--d:200ms">References <em>&amp; credits</em></h2>
+  </div>
+  <div class="refs r-fade" data-in="0" style="--d:600ms">
+    <p>Ahmedabad Municipal Corporation. (2018). <i>Ahmedabad Heat Action Plan 2018: Guide to Extreme Heat Planning in Ahmedabad, India (Easy Read Version).</i> AMC.</p>
     <p>Chaturvedi, S., Shukla, K., Rajasekar, E., &amp; Bhatt, N. (2022). A spatio-temporal assessment and prediction of Ahmedabad's urban growth between 1990–2030. <i>Journal of Geographical Sciences, 32</i>(9), 1791–1812. https://doi.org/10.1007/s11442-022-2023-4</p>
     <p>Hess, J. J., Sathish, L. M., Knowlton, K., et al. (2018). Building resilience to climate change: Pilot evaluation of the impact of India's first Heat Action Plan on all-cause mortality. <i>Journal of Environmental and Public Health, 2018</i>, 7973519. https://doi.org/10.1155/2018/7973519</p>
     <p>Mohammad, P., Goswami, A., &amp; Bonafoni, S. (2019). The impact of the land cover dynamics on surface urban heat island variations in semi-arid cities: A case study in Ahmedabad City, India, using multi-sensor/source data. <i>Sensors, 19</i>(17), 3701. https://doi.org/10.3390/s19173701</p>
-    <p>Mohanty, M., Mohapatra, M., Lal, V. F., Gupta, V., &amp; Devi, C. (2022). <i>Climate of Ahmedabad</i>. Meteorological Centre Ahmedabad, India Meteorological Department.</p>
+    <p>Mohanty, M., Mohapatra, M., Lal, V. F., Gupta, V., &amp; Devi, C. (2022). <i>Climate of Ahmedabad.</i> Meteorological Centre Ahmedabad, India Meteorological Department.</p>
     <p>Raval, A., Dutta, P., Tiwari, A., Ganguly, P. S., Sathish, L. M., Mavalankar, D., &amp; Hess, J. (2018). Effects of occupational heat exposure on traffic police workers in Ahmedabad, Gujarat. <i>Indian Journal of Occupational and Environmental Medicine, 22</i>(3), 144–151. https://doi.org/10.4103/ijoem.IJOEM_125_18</p>
-    <p>United Nations Department of Economic and Social Affairs. (n.d.). <i>Goals 3, 8, 11 and 13</i>. https://sdgs.un.org/goals</p>
+    <p>United Nations Department of Economic and Social Affairs. (n.d.). <i>Goals 3, 8, 11 and 13.</i> https://sdgs.un.org/goals</p>
     <p>Vellingiri, S., Dutta, P., Singh, S., Sathish, L. M., Pingle, S., &amp; Brahmbhatt, B. (2020). Combating climate change-induced heat stress: Assessing cool roofs and its impact on the indoor ambient temperature of the households in the urban slums of Ahmedabad. <i>Indian Journal of Occupational and Environmental Medicine, 24</i>(1), 25–29. https://doi.org/10.4103/ijoem.IJOEM_120_19</p>
+    <p class="credit"><b>Images.</b> Sky, community, clinic, meeting, mother-and-child, green-roof, green-netting and gunny-bag roof photographs: AMC Heat Action Plan 2018 (photos credited there to AMC-IIPHG-NRDC and others). Satellite image: contains modified Copernicus Sentinel-2 data (6 May 2024). Thermal image: Landsat 8 TIRS band 10 brightness temperature, 28 May 2019, courtesy of the U.S. Geological Survey; both processed by the group. Charts are redrawn from the data tables in the sources. Fonts: Fraunces and Inter (SIL Open Font License).</p>
+    <p class="credit"><b>AI acknowledgement.</b> The design and code of this presentation, and the processing of the satellite images, were produced with the help of an AI assistant (Claude, by Anthropic). Analysis, data and sources come from the group's report.</p>
   </div>
-  <div class="ack anim" style="--d:400"><b>Figures:</b> charts redrawn from the data tables in the sources above; map images reproduced from Chaturvedi et al. (2022, Fig. 2) and Mohammad et al. (2019, Fig. 3). Skyline and icons are decorative illustrations. <b>AI acknowledgement:</b> the design and code of this presentation website were produced with the help of an AI assistant (Claude, by Anthropic). Analysis, data and sources come from the group's report.</div>
-  <aside class="notes"><ul><li>Backup slide: show it only if asked about sources.</li></ul></aside>
+  <aside class="notes"><p>Backup scene: show it only if asked about sources.</p></aside>
 </section>
 
+  <div class="fx grain" id="grain"></div>
+  <div class="fx vignette"></div>
+  <div class="fx leak" id="leak"></div>
+  <div class="fx bars"><i></i><i></i></div>
+  <header class="hud"><span class="sc" id="scLabel"></span><span class="tc" id="tc" title="Presentation timer: T to start or reset"><span class="rec"></span><span id="tcText">00:00:00:00</span> <span style="opacity:.5">/ 08:00</span></span></header>
+  <footer class="foot"><div class="scrub" id="scrub"><div class="fill"></div><div class="head"></div></div><span class="keys"><b>→</b> next · <b>N</b> notes · <b>F</b> full screen · <b>?</b> help</span></footer>
 </main>
 </div>
 
-<!-- chrome -->
-<div class="hud">
-  <button id="btnHelp" title="Help (?)" aria-label="Keyboard help"><svg><use href="#i-help"/></svg></button>
-  <button id="btnNotes" title="Speaker notes (N)" aria-label="Speaker notes"><svg><use href="#i-notes"/></svg></button>
-  <button id="btnFull" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#i-full"/></svg></button>
-  <button id="btnPrev" title="Previous (←)" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
-  <span class="count" id="count"><b>1</b> / 10</span>
-  <button id="btnNext" title="Next (→)" aria-label="Next"><svg><use href="#i-right"/></svg></button>
-</div>
-<div class="timer" id="timer" title="Click to reset">0:00<small>/ 8:00</small></div>
-<div class="notes-panel" id="notesPanel"><h4 id="notesTitle">Speaker notes</h4><div id="notesBody"></div></div>
-<div class="hint" id="hint">Press <kbd>→</kbd> or <kbd>Space</kbd> to advance · <kbd>?</kbd> for all shortcuts</div>
-<div class="help" id="help">
-  <div class="box">
-    <h3>Presenting shortcuts</h3>
-    <dl>
-      <dt><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></dt><dd>Next step or slide (clickers work)</dd>
-      <dt><kbd>←</kbd> <kbd>PgUp</kbd></dt><dd>Back</dd>
-      <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First / last slide</dd>
-      <dt><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd></dt><dd>Jump to slide 1–10</dd>
-      <dt><kbd>F</kbd></dt><dd>Fullscreen</dd>
-      <dt><kbd>N</kbd></dt><dd>Speaker notes</dd>
-      <dt><kbd>T</kbd></dt><dd>8-minute timer (click it to reset)</dd>
-      <dt><kbd>Esc</kbd></dt><dd>Close any panel</dd>
-    </dl>
-  </div>
-</div>
-<div class="lightbox" id="lightbox"><div style="text-align:center"><img alt=""><p></p></div></div>
+<div id="notesPanel" aria-live="polite"></div>
+<div id="help" role="dialog" aria-label="Keyboard shortcuts"><div class="box">
+  <h5>Presenting shortcuts</h5>
+  <div><kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> next step (clickers work)</div>
+  <div><kbd>←</kbd><kbd>PgUp</kbd> back</div>
+  <div><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> jump to scene 1–10 · <kbd>A</kbd> appendix</div>
+  <div><kbd>Home</kbd><kbd>End</kbd> first / last scene</div>
+  <div><kbd>F</kbd> full screen · <kbd>N</kbd> speaker notes · <kbd>T</kbd> start / reset the 8-minute timer</div>
+  <div><kbd>Esc</kbd> close panels</div>
+</div></div>
 
-<script src="js/charts.js"></script>
-<script src="js/interact.js"></script>
-<script src="js/deck.js"></script>
+<script src="js/cinema.js"></script>
 </body>
 </html>
