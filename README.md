@@ -11,7 +11,7 @@ Every scene is a full-screen picture with big type and few words: a cold open, l
 | 3 | Course concepts | Photo triptych (sustainability, ecosystem services, vulnerability), then "Same heat. Different risk." |
 | 4 | SDG mapping & targets | SDG 11 and 3 lead, 13 and 8 support, then the trade-off |
 | 5 | Environmental, social & economic links | Glowing Venn diagram, then 63% lost wages and the symptoms bars |
-| 6 | Systems map | The pathway traces itself, one link per click |
+| 6 | Systems map | The pathway traces itself, link by link |
 | 7 | Transformation blueprint | "Heat-Safe Ahmedabad" title card, then five photo cards |
 | 8 | Stakeholders & implementation | A playhead runs through the 12-month timeline; six stakeholders |
 | 9 | Outcomes & indicators | Six proposed targets |
@@ -22,12 +22,12 @@ Every scene is a full-screen picture with big type and few words: a cold open, l
 
 1. Open `index.html` in Chrome or Edge. Double-clicking it works: it runs **offline** with no internet needed.
 2. Press **F** for full screen.
-3. Move with **→ / Space / Page Down**, a click, or a presentation clicker. Scene 1 plays its cold open by itself.
+3. Move with **→ / Space / Page Down**, a click, or a presentation clicker. Every press goes to a new screen; the pieces of a screen (cards, chart parts, map links) animate in on their own. Scene 1 plays its cold open by itself.
 
 | Key | Action |
 |-----|--------|
-| → Space PgDn, click | Next step |
-| ← PgUp | Back |
+| → Space PgDn, click | Next screen |
+| ← PgUp | Previous screen |
 | 1–9, 0 | Jump to scene 1–10 |
 | A | Appendix (references) |
 | F | Full screen |

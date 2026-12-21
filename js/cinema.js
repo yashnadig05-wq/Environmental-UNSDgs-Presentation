@@ -176,6 +176,16 @@
 
   /* ---------- step engine ---------- */
   function stepsOf(s) { return +(s.dataset.steps || 1); }
+  /* "cuts" are the steps a key press lands on (a new screen); the steps
+     between them build up the same screen on their own, every data-build ms */
+  function cutsOf(s) {
+    return s.dataset.cuts ? s.dataset.cuts.split(',').map(Number) : [...Array(stepsOf(s)).keys()];
+  }
+  function goStep(st) {
+    step = st; applyStep(scenes[cur], step);
+    history.replaceState(null, '', '#' + (cur + 1) + (step ? '.' + step : ''));
+    renderNotes();
+  }
   function applyStep(s, st) {
     s.dataset.step = st;
     s.querySelectorAll('[data-in]').forEach(el => {
@@ -195,6 +205,9 @@
     if (s.dataset.auto) {
       const [as, ms] = s.dataset.auto.split(':').map(Number);
       if (as === st) autoTimer = setTimeout(() => { if (scenes[cur] === s && step === st) next(); }, ms);
+    }
+    if (s.dataset.build && st + 1 < stepsOf(s) && !cutsOf(s).includes(st + 1)) {
+      autoTimer = setTimeout(() => { if (scenes[cur] === s && step === st) goStep(st + 1); }, +s.dataset.build);
     }
     updateHud();
   }
@@ -226,13 +239,13 @@
     renderNotes();
   }
   function next() {
-    const s = scenes[cur];
-    if (step < stepsOf(s) - 1) { step++; applyStep(s, step); history.replaceState(null, '', '#' + (cur + 1) + '.' + step); renderNotes(); }
+    const s = scenes[cur], c = cutsOf(s).find(c => c > step);
+    if (c !== undefined) goStep(c);
     else if (cur < scenes.length - 1) show(cur + 1, 0, 1);
   }
   function prev() {
-    const s = scenes[cur];
-    if (step > 0) { step--; applyStep(s, step); history.replaceState(null, '', '#' + (cur + 1) + (step ? '.' + step : '')); renderNotes(); }
+    const s = scenes[cur], here = Math.max(...cutsOf(s).filter(c => c <= step));
+    if (here > 0) goStep(here - 1);   // previous screen, fully built
     else if (cur > 0) show(cur - 1, stepsOf(scenes[cur - 1]) - 1, -1);
   }
 
@@ -273,7 +286,7 @@
     const s = scenes[cur], n = s.querySelector('.notes');
     const ps = n ? [...n.querySelectorAll('p')] : [];
     const hi = Math.min(ps.length - 1, Math.round(step * (ps.length - 1) / Math.max(1, stepsOf(s) - 1)));
-    notesPanel.innerHTML = `<h5>Speaker notes · ${s.dataset.label} · step ${step + 1} of ${stepsOf(s)}</h5>` +
+    notesPanel.innerHTML = `<h5>Speaker notes · ${s.dataset.label} · screen ${cutsOf(s).filter(c => c <= step).length} of ${cutsOf(s).length}</h5>` +
       ps.map((p, k) => `<p class="${k === hi ? 'now' : ''}">${p.innerHTML}</p>`).join('');
   }
 
